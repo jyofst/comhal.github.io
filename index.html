@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>메이플 컴활 도감 · 컴활 2급 실기 함수</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maple-brown: #3d2914;
+      --maple-brown-light: #5c4226;
+      --maple-gold: #e8b84a;
+      --maple-gold-dim: #c49b3a;
+      --maple-green: #2d5a27;
+      --maple-green-light: #4a8c42;
+      --maple-sky: #87ceeb;
+      --maple-cream: #f5ecd2;
+      --maple-paper: #faf4e4;
+      --maple-red: #c43c2e;
+      --maple-leaf: #d4842c;
+      --ink: #2c2416;
+      --ink-soft: #5a5244;
+      --game-border: #8b6914;
+      --game-border-inner: #e8d8a0;
+      --category-1: #2d5a27;
+      --category-2: #8b6914;
+      --category-3: #5c257c;
+      --category-4: #257c4d;
+      --category-5: #c43c2e;
+      --category-6: #d4842c;
+      --category-7: #4d257c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: linear-gradient(180deg, #a8d4e8 0%, #c8e4c0 35%, #e8e0b8 70%, #d8c898 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(180deg, var(--maple-green) 0%, #1e4618 100%);
+      color: #fff;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 0 var(--maple-brown), 0 6px 20px rgba(0,0,0,0.3);
+      border-bottom: 4px solid var(--maple-gold-dim);
+      position: relative;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='%23000' opacity='0.06' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L14 8L20 9L15 13L17 20L12 16L7 20L9 13L4 9L10 8L12 2Z'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .header h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .header h1 .leaf { color: var(--maple-gold); margin: 0 0.2em; }
+    .header p { font-size: 0.85rem; opacity: 0.95; position: relative; }
+
+    .nav-tabs {
+      display: flex;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      gap: 0;
+      background: linear-gradient(180deg, var(--maple-paper) 0%, var(--maple-cream) 100%);
+      border: 3px solid var(--maple-brown-light);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 0 var(--maple-brown);
+    }
+    .nav-tabs button {
+      padding: 0.9rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      border-radius: 0 0 8px 8px;
+      transition: all 0.2s;
+    }
+    .nav-tabs button:hover { color: var(--maple-green); background: rgba(45,90,39,0.08); }
+    .nav-tabs button.active {
+      color: var(--maple-brown);
+      background: linear-gradient(180deg, var(--maple-gold) 0%, var(--maple-gold-dim) 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-wrap { flex: 1; min-width: 200px; max-width: 360px; }
+    .search-wrap input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      border: 3px solid var(--maple-brown-light);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--maple-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='%235a5244' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") no-repeat 12px center;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+    }
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--maple-green);
+      box-shadow: 0 0 0 2px rgba(45,90,39,0.3);
+    }
+    .categories { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+    .cat-btn {
+      padding: 0.5rem 0.9rem;
+      border: 2px solid var(--maple-brown-light);
+      border-radius: 8px;
+      background: linear-gradient(180deg, var(--maple-paper) 0%, var(--maple-cream) 100%);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: all 0.2s;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+    }
+    .cat-btn:hover { border-color: var(--maple-green); color: var(--maple-green); }
+    .cat-btn.active {
+      background: linear-gradient(180deg, var(--maple-green-light) 0%, var(--maple-green) 100%);
+      border-color: var(--maple-brown);
+      color: #fff;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 2px 0 rgba(0,0,0,0.2);
+    }
+
+    main { max-width: 900px; margin: 0 auto; padding: 1rem 1.5rem 2.5rem; }
+    .category-section { display: none; animation: fadeIn 0.3s ease; }
+    .category-section.visible { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .category-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--maple-brown);
+      margin-bottom: 1rem;
+      padding: 0.5rem 0.75rem;
+      background: linear-gradient(90deg, var(--maple-gold) 0%, transparent 100%);
+      border-radius: 8px;
+      border: 2px solid var(--maple-gold-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .category-title .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--maple-brown); }
+
+    .card {
+      background: linear-gradient(180deg, var(--maple-paper) 0%, #f0e8d8 100%);
+      border: 3px solid var(--maple-brown-light);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 0 var(--maple-brown), 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--maple-brown), 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .card.hidden { display: none; }
+    .card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
+    .card-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--maple-green);
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.8);
+    }
+    .card-syntax {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      background: rgba(45,90,39,0.12);
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--maple-green-light);
+    }
+    .card-desc { font-size: 0.9rem; color: var(--ink); margin-bottom: 0.6rem; }
+    .card-example {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(61,41,20,0.06);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.6rem;
+      border-left: 4px solid var(--maple-leaf);
+    }
+    .card-tip {
+      font-size: 0.8rem;
+      color: var(--maple-brown);
+      background: linear-gradient(90deg, var(--maple-gold) 0%, transparent 100%);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--maple-gold-dim);
+    }
+    .card-tip strong { color: var(--maple-brown); }
+    .no-result { text-align: center; padding: 3rem 1rem; color: var(--ink-soft); font-size: 0.95rem; }
+
+    /* 게임 = 퀘스트 */
+    .game-panel { display: none; max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+    .game-panel.visible { display: block; animation: fadeIn 0.3s ease; }
+    .dict-panel.visible { display: block; }
+    .dict-panel.hidden { display: none; }
+
+    .game-header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+      padding: 1rem;
+      background: linear-gradient(180deg, var(--maple-paper) 0%, var(--maple-cream) 100%);
+      border: 3px solid var(--maple-brown-light);
+      border-radius: 12px;
+      box-shadow: 0 4px 0 var(--maple-brown);
+    }
+    .game-header h2 { font-size: 1.15rem; color: var(--maple-brown); margin-bottom: 0.35rem; }
+    .exp-bar-wrap {
+      height: 20px;
+      background: var(--maple-brown);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .exp-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--maple-green-light), var(--maple-gold));
+      border-radius: 8px;
+      transition: width 0.4s ease;
+    }
+    .game-score { font-size: 0.85rem; color: var(--ink-soft); }
+    .game-score strong { color: var(--maple-green); }
+
+    .quiz-box {
+      background: linear-gradient(180deg, var(--maple-paper) 0%, #f0e8d8 100%);
+      border: 3px solid var(--maple-brown-light);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 0 var(--maple-brown), 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .quiz-question {
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      line-height: 1.65;
+      padding: 0.75rem;
+      background: rgba(232,184,74,0.2);
+      border-radius: 10px;
+      border: 2px dashed var(--maple-gold-dim);
+    }
+    .quiz-question .quiz-desc { font-weight: 600; color: var(--maple-brown); }
+    .quiz-options { display: grid; gap: 0.6rem; }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 3px solid var(--maple-brown-light);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fff 0%, var(--maple-cream) 100%);
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 3px 0 var(--maple-brown);
+    }
+    .quiz-opt:hover {
+      border-color: var(--maple-green);
+      background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--maple-brown);
+    }
+    .quiz-opt:disabled { cursor: default; transform: none; }
+    .quiz-opt.correct {
+      border-color: var(--maple-green);
+      background: linear-gradient(180deg, #c8e6c9 0%, #a5d6a7 100%);
+      color: #1b5e20;
+      box-shadow: 0 0 0 3px rgba(45,90,39,0.4);
+    }
+    .quiz-opt.wrong {
+      border-color: var(--maple-red);
+      background: linear-gradient(180deg, #ffcdd2 0%, #ef9a9a 100%);
+      color: #b71c1c;
+    }
+
+    .game-result {
+      text-align: center;
+      padding: 2.5rem;
+      background: linear-gradient(180deg, var(--maple-paper) 0%, var(--maple-cream) 100%);
+      border: 4px solid var(--maple-gold-dim);
+      border-radius: 16px;
+      box-shadow: 0 6px 0 var(--maple-brown), 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .game-result h3 { font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--maple-brown); }
+    .game-result p { color: var(--ink-soft); margin-bottom: 1.25rem; font-size: 1rem; }
+    .game-result .exp-get { color: var(--maple-green); font-weight: 700; font-size: 1.1rem; }
+    .game-result button {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, var(--maple-gold) 0%, var(--maple-gold-dim) 100%);
+      color: var(--maple-brown);
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--maple-brown);
+    }
+    .game-result button:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    .game-start {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: linear-gradient(180deg, var(--maple-paper) 0%, var(--maple-cream) 100%);
+      border: 4px solid var(--maple-brown-light);
+      border-radius: 16px;
+      box-shadow: 0 6px 0 var(--maple-brown), 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .game-start h2 { color: var(--maple-brown); margin-bottom: 0.5rem; }
+    .game-start p { color: var(--ink-soft); margin-bottom: 1.5rem; line-height: 1.7; }
+    .game-start button {
+      padding: 0.9rem 2.5rem;
+      font-size: 1.1rem;
+      font-family: inherit;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--maple-green-light) 0%, var(--maple-green) 100%);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--maple-brown);
+      transition: transform 0.2s;
+    }
+    .game-start button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--maple-brown); }
+
+    /* 실전 문제 탭 */
+    .problems-panel { max-width: 900px; margin: 0 auto; padding: 1.5rem; display: none; }
+    .problems-panel.visible { display: block; animation: fadeIn 0.3s ease; }
+    .problems-header { text-align: center; margin-bottom: 1rem; }
+    .problems-header h2 { font-size: 1.2rem; color: var(--maple-brown); margin-bottom: 0.4rem; }
+    .problems-header p { font-size: 0.9rem; color: var(--ink-soft); }
+
+    .problem-list { display: flex; flex-direction: column; gap: 1rem; }
+    .problem-card {
+      background: linear-gradient(180deg, var(--maple-paper) 0%, #f0e8d8 100%);
+      border: 3px solid var(--maple-brown-light);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: 0 4px 0 var(--maple-brown), 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .problem-card-header { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem; }
+    .problem-id {
+      display:inline-block;
+      min-width: 2.4rem;
+      padding:0.25rem 0.5rem;
+      border-radius:999px;
+      background: var(--maple-green);
+      color:#fff;
+      font-size:0.8rem;
+      font-weight:700;
+      text-align:center;
+    }
+    .problem-title { font-size:0.95rem; font-weight:600; color:var(--maple-brown); }
+
+    .problem-body {
+      font-size:0.9rem;
+      color:var(--ink);
+      padding:0.5rem 0;
+      border-top:1px solid rgba(0,0,0,0.06);
+      border-bottom:1px solid rgba(0,0,0,0.06);
+      margin-bottom:0.5rem;
+      white-space:pre-line;
+    }
+    .problem-meta { display:flex; flex-wrap:wrap; gap:0.4rem 0.8rem; align-items:center; justify-content:space-between; }
+    .problem-funcs-label { font-size:0.8rem; color:var(--ink-soft); }
+    .problem-func {
+      display:inline-block;
+      padding:0.15rem 0.5rem;
+      border-radius:999px;
+      background:rgba(196,60,46,0.12);
+      color:var(--maple-red);
+      font-size:0.75rem;
+      font-weight:600;
+      margin-right:0.25rem;
+    }
+    .problem-source a {
+      font-size:0.8rem;
+      color:var(--maple-green);
+      text-decoration:underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 640px) {
+      .header h1 { font-size: 1.35rem; }
+      .header p { font-size: 0.8rem; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .search-wrap { max-width: none; }
+      main { padding: 1rem; }
+      .card { padding: 1rem; }
+      .card-syntax { font-size: 0.75rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      .header { background: var(--maple-brown); }
+      .nav-tabs, .toolbar { display: none; }
+      .card { box-shadow: none; border: 1px solid #999; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>🍁 메이플 컴활 도감 🍁</h1>
+    <p>컴활 2급 실기 스킬(함수)을 모아둔 메이플 월드 스킬북</p>
+  </header>
+
+  <nav class="nav-tabs">
+    <button type="button" class="tab-btn active" data-tab="dict">📖 스킬 도감</button>
+    <button type="button" class="tab-btn" data-tab="game">⚔️ 퀘스트</button>
+    <button type="button" class="tab-btn" data-tab="problems">📚 실전 문제</button>
+  </nav>
+
+  <div id="dict-panel" class="dict-panel visible">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="text" id="search" placeholder="스킬 이름·설명 검색..." autocomplete="off">
+      </div>
+      <div class="categories" id="categories"></div>
+    </div>
+    <main id="main"></main>
+  </div>
+
+  <div id="game-panel" class="game-panel">
+    <div id="game-start" class="game-start">
+      <h2>⚔️ 스킬 퀴즈 퀘스트</h2>
+      <p>몬스터가 나오면 스킬 설명을 보고, 맞는 스킬 이름을 골라 처치하세요!<br>10마리 처치 시 퀘스트 클리어. 정답 시 EXP를 얻습니다.</p>
+      <button type="button" id="game-start-btn">퀘스트 수락</button>
+    </div>
+    <div id="game-play" class="game-play" style="display:none;">
+      <div class="game-header">
+        <h2>⚔️ 몬스터 격파 퀘스트</h2>
+        <p class="game-score">처치 <strong id="quiz-correct">0</strong> / 10 &nbsp;· &nbsp;다음 몬스터 <strong id="quiz-num">1</strong>/10</p>
+        <div class="exp-bar-wrap"><div class="exp-bar" id="exp-bar" style="width:0%"></div></div>
+      </div>
+      <div class="quiz-box">
+        <div class="quiz-question">
+          <span class="quiz-desc" id="quiz-desc">이 스킬의 설명을 보고 맞는 스킬을 선택하세요!</span>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+    </div>
+    <div id="game-end" class="game-result" style="display:none;">
+      <h3>🎉 퀘스트 클리어!</h3>
+      <p id="game-end-msg">10마리 중 0마리 처치했습니다.</p>
+      <p class="exp-get" id="game-exp-msg">획득 경험치: 0 EXP</p>
+      <button type="button" id="game-retry-btn">다시 도전</button>
+    </div>
+  </div>
+
+  <div id="problems-panel" class="problems-panel" style="display:none;">
+    <div class="problems-header">
+      <h2>📚 실전 함수 문제 모음</h2>
+      <p>블로그의 컴활 실기 함수 문제를 모아서, 문제 내용과 사용 함수를 한 번에 정리하는 탭입니다.</p>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="text" id="problem-search" placeholder="문제 번호·사용 함수로 검색..." autocomplete="off">
+      </div>
+    </div>
+    <main>
+      <div id="problems-list" class="problem-list"></div>
+      <p id="problems-empty" class="no-result">
+        아직 등록된 문제가 없습니다. 아래 PROBLEMS 배열에 문제 100개를 채워 넣으면 이곳에 표시됩니다.
+      </p>
+    </main>
+  </div>
+
+  <footer>
+    🍁 메이플 컴활 도감 · 명쾌한 기풍쌤 컴활 2급 실기 함수 사전 참고
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'date', name: '날짜·시간', color: 'var(--category-1)' },
+      { id: 'logic', name: '논리', color: 'var(--category-2)' },
+      { id: 'database', name: '데이터베이스', color: 'var(--category-3)' },
+      { id: 'text', name: '문자열', color: 'var(--category-4)' },
+      { id: 'math', name: '수학·삼각', color: 'var(--category-5)' },
+      { id: 'lookup', name: '찾기·참조', color: 'var(--category-6)' },
+      { id: 'stats', name: '통계', color: 'var(--category-7)' }
+    ];
+
+    const FUNCTIONS = {
+      date: [
+        { name: 'NOW', syntax: 'NOW()', desc: '현재 시스템의 날짜와 시간을 표시한다.', example: '=NOW() → 2021-04-03 15:33', tip: '괄호 안에 인수 없음. 지금 시각!' },
+        { name: 'TODAY', syntax: 'TODAY()', desc: '현재 시스템의 날짜만 표시한다.', example: '=TODAY() → 2021-04-03', tip: '인수 없음. 날짜만 필요할 때.' },
+        { name: 'YEAR', syntax: 'YEAR(날짜)', desc: '날짜에서 년도만 추출한다.', example: '=YEAR("2021-04-03") → 2021', tip: 'YEAR = 년' },
+        { name: 'MONTH', syntax: 'MONTH(날짜)', desc: '날짜에서 월만 추출한다.', example: '=MONTH("2021-04-03") → 4', tip: 'MONTH = 월' },
+        { name: 'DAY', syntax: 'DAY(날짜)', desc: '날짜에서 일만 추출한다.', example: '=DAY("2021-04-03") → 3', tip: 'DAY = 일' },
+        { name: 'DATE', syntax: 'DATE(년, 월, 일)', desc: '년·월·일을 조합해 날짜(일련번호)를 만든다. 1900-1-1이 1, 하루마다 1씩 증가.', example: '=DATE(2021,4,3) → 2021-04-03', tip: '순서: 년→월→일. 현재날짜 단축키 Ctrl+;' },
+        { name: 'HOUR', syntax: 'HOUR(시간)', desc: '시간에서 시만 추출한다.', example: '=HOUR("13:30") → 13', tip: 'HOUR = 시' },
+        { name: 'MINUTE', syntax: 'MINUTE(시간)', desc: '시간에서 분만 추출한다.', example: '=MINUTE("13:30") → 30', tip: 'MINUTE = 분' },
+        { name: 'SECOND', syntax: 'SECOND(시간)', desc: '시간에서 초만 추출한다.', example: '=SECOND("13:30:45") → 45', tip: 'SECOND = 초' },
+        { name: 'TIME', syntax: 'TIME(시, 분, 초)', desc: '시·분·초를 조합해 시간을 표시한다. 낮 12시 = 0.5', example: '=TIME(13,30,45) → 1:30 PM', tip: '현재시간 단축키 Ctrl+Shift+;' },
+        { name: 'DAYS', syntax: 'DAYS(종료일, 시작일)', desc: '종료일 − 시작일 한 일수를 구한다.', example: '=DAYS("2021-4-30","2021-4-3") → 27', tip: '순서: 종료일 먼저, 시작일 나중' },
+        { name: 'EDATE', syntax: 'EDATE(날짜, K)', desc: '날짜의 월에 K를 더한 날짜를 구한다.', example: '=EDATE("2021-04-03",4) → 2021-08-03', tip: 'E=월 단위, K개월 후' },
+        { name: 'EOMONTH', syntax: 'EOMONTH(날짜, K)', desc: '날짜의 월에 K를 더한 달의 마지막 날짜를 구한다.', example: '=EOMONTH("2021-04-03",7) → 2021-11-30', tip: 'EOM = End Of Month, 그달 말일' },
+        { name: 'WEEKDAY', syntax: 'WEEKDAY(날짜, 옵션)', desc: '날짜의 요일 번호. 옵션 1: 일1~토7, 2: 월1~일7, 3: 월0~일6', example: '=WEEKDAY("2021-04-03",1) → 7 (토요일)', tip: '옵션 1=일요일기준, 2=월요일기준' },
+        { name: 'WORKDAY', syntax: 'WORKDAY(시작일, 일수, 휴일)', desc: '시작일부터 일수만큼 경과한 영업일(근무일) 날짜를 구한다.', example: '주말 제외한 N일 후 날짜', tip: '휴일 생략 가능' }
+      ],
+      logic: [
+        { name: 'AND', syntax: 'AND(조건1, 조건2, …)', desc: '모든 조건이 참이면 TRUE.', example: '=AND(3>2,4>3) → TRUE', tip: 'AND = 그리고, 전부 참이어야 함' },
+        { name: 'OR', syntax: 'OR(조건1, 조건2, …)', desc: '조건 중 하나라도 참이면 TRUE.', example: '=OR(3<2,4>3) → TRUE', tip: 'OR = 또는, 하나만 참이면 됨' },
+        { name: 'IF', syntax: 'IF(조건, 참일때값, 거짓일때값)', desc: '조건 만족하면 참값, 아니면 거짓값.', example: '=IF(80>=70,"크다","작다") → 크다', tip: '순서: 조건 → 참 → 거짓 (3개 인수)' },
+        { name: 'IFERROR', syntax: 'IFERROR(값, 오류일때값)', desc: '값이 오류면 오류일때값을 표시. 오류 없으면 원래 값.', example: '=IFERROR(3/0, 20) → 20', tip: '에러 나면 대체값으로 숨기기' },
+        { name: 'NOT', syntax: 'NOT(인수)', desc: 'TRUE→FALSE, FALSE→TRUE로 뒤집는다.', example: '=NOT(FALSE) → TRUE', tip: 'NOT = 부정, 반대로' },
+        { name: 'TRUE', syntax: 'TRUE()', desc: '논리값 TRUE를 반환.', example: '=TRUE()', tip: '인수 없음' },
+        { name: 'FALSE', syntax: 'FALSE()', desc: '논리값 FALSE를 반환.', example: '=FALSE()', tip: '인수 없음' }
+      ],
+      database: [
+        { name: 'DSUM', syntax: 'DSUM(표범위, 열제목, 조건)', desc: '조건을 만족하는 행들의 해당 열 합계.', example: '표범위에서 조건 맞는 열의 합', tip: 'D+SUM. D=데이터베이스(표)' },
+        { name: 'DAVERAGE', syntax: 'DAVERAGE(표범위, 열제목, 조건)', desc: '조건을 만족하는 행들의 해당 열 평균.', example: '조건 만족하는 열의 평균', tip: 'D+AVERAGE' },
+        { name: 'DMAX', syntax: 'DMAX(표범위, 열제목, 조건)', desc: '조건을 만족하는 행들의 해당 열 최대값.', example: '조건 만족하는 열의 최대값', tip: 'D+MAX' },
+        { name: 'DMIN', syntax: 'DMIN(표범위, 열제목, 조건)', desc: '조건을 만족하는 행들의 해당 열 최소값.', example: '조건 만족하는 열의 최소값', tip: 'D+MIN' },
+        { name: 'DCOUNT', syntax: 'DCOUNT(표범위, 열제목, 조건)', desc: '조건 만족하는 셀 개수. 숫자·날짜·시간만 인식(문자 제외).', example: '숫자/날짜/시간 셀만 개수', tip: 'D+COUNT. 숫자형만 셈' },
+        { name: 'DCOUNTA', syntax: 'DCOUNTA(표범위, 열제목, 조건)', desc: '조건 만족하는 셀 개수. 문자·숫자·날짜·시간 모두 인식.', example: '값 있는 모든 셀 개수', tip: 'D+COUNTA. 빈칸 제외 전부' },
+        { name: 'DVAR', syntax: 'DVAR(표범위, 열제목, 조건)', desc: '조건을 만족하는 해당 열의 분산.', example: '조건 만족하는 열의 분산', tip: 'D+VAR' },
+        { name: 'DSTDEV', syntax: 'DSTDEV(표범위, 열제목, 조건)', desc: '조건을 만족하는 해당 열의 표준편차.', example: '조건 만족하는 열의 표준편차', tip: 'D+STDEV' }
+      ],
+      text: [
+        { name: 'LEFT', syntax: 'LEFT(문자, K)', desc: '문자 왼쪽에서 K개 추출.', example: '=LEFT("교육의중심이비에스",5) → 교육의중심', tip: 'LEFT=왼쪽부터 K개' },
+        { name: 'RIGHT', syntax: 'RIGHT(문자, K)', desc: '문자 오른쪽에서 K개 추출.', example: '=RIGHT("교육의중심이비에스",4) → 이비에스', tip: 'RIGHT=오른쪽부터 K개' },
+        { name: 'MID', syntax: 'MID(문자, 시작위치, K)', desc: '시작위치부터 K개 추출.', example: '=MID("교육의중심이비에스",4,2) → 중심', tip: '시작위치=몇 번째부터, K=몇 글자' },
+        { name: 'LEN', syntax: 'LEN(문자)', desc: '문자 길이(글자 수). 공백·특수문자도 1글자.', example: '=LEN("교육의중심이비에스") → 9', tip: 'LEN=length, 길이' },
+        { name: 'LOWER', syntax: 'LOWER(영어)', desc: '영어를 소문자로.', example: '=LOWER("I LOVE EBS") → i love ebs', tip: 'LOWER=낮은=소문자' },
+        { name: 'UPPER', syntax: 'UPPER(영어)', desc: '영어를 대문자로.', example: '=UPPER("i love ebs") → I LOVE EBS', tip: 'UPPER=위=대문자' },
+        { name: 'PROPER', syntax: 'PROPER(영어)', desc: '각 단어의 첫 글자만 대문자(나머지 소문자).', example: '=PROPER("i love ebs") → I Love Ebs', tip: 'PROPER=적절한=첫글자만 대문자' },
+        { name: 'SEARCH', syntax: 'SEARCH("찾을문자", 문자)', desc: '찾을 문자의 위치(숫자). 대·소문자 구분 안 함.', example: '=SEARCH("심","교육의중심이비에스") → 5', tip: 'SEARCH=대소문자 무시' },
+        { name: 'FIND', syntax: 'FIND("찾을문자", 문자)', desc: '찾을 문자의 위치(숫자). 대·소문자 구분함.', example: '=FIND("E","I Love Ebs") → 8', tip: 'FIND=대소문자 구분' },
+        { name: 'TRIM', syntax: 'TRIM(문자)', desc: '앞뒤 공백 제거, 중간 공백은 한 칸으로.', example: '=TRIM("  교육의  중심 EBS ") → 교육의 중심 EBS', tip: 'TRIM=앞뒤 잘라내기' }
+      ],
+      math: [
+        { name: 'ABS', syntax: 'ABS(숫자)', desc: '절댓값.', example: '=ABS(-8) → 8', tip: 'ABS=absolute, 절대값' },
+        { name: 'INT', syntax: 'INT(실수)', desc: '소수 이하 버림(가장 가까운 낮은 정수).', example: '=INT(3.9) → 3, INT(-3.9) → -4', tip: 'INT=정수, 내림' },
+        { name: 'MOD', syntax: 'MOD(숫자, K)', desc: '숫자를 K로 나눈 나머지.', example: '=MOD(12,5) → 2', tip: 'MOD=나머지' },
+        { name: 'POWER', syntax: 'POWER(숫자, K)', desc: '숫자의 K제곱.', example: '=POWER(2,3) → 8', tip: 'POWER=거듭제곱' },
+        { name: 'ROUND', syntax: 'ROUND(숫자, 자릿수)', desc: '반올림. 자릿수 0=정수, -1=십의자리, 3=소수 셋째자리.', example: '=ROUND(1728.1728,0) → 1728', tip: '자릿수: 0 정수, 음수면 정수 쪽' },
+        { name: 'ROUNDUP', syntax: 'ROUNDUP(숫자, 자릿수)', desc: '올림.', example: '=ROUNDUP(1728.1728,0) → 1729', tip: 'UP=올림' },
+        { name: 'ROUNDDOWN', syntax: 'ROUNDDOWN(숫자, 자릿수)', desc: '내림.', example: '=ROUNDDOWN(1728.1728,-1) → 1720', tip: 'DOWN=내림' },
+        { name: 'TRUNC', syntax: 'TRUNC(숫자, 자릿수)', desc: '자릿수 이후 버림(절사).', example: '소수 자리 잘라내기', tip: 'TRUNC=잘라내기' },
+        { name: 'SUM', syntax: 'SUM(범위 또는 인수들)', desc: '합계.', example: '=SUM(3,4,5) → 12', tip: '기본 합계' },
+        { name: 'SUMIF', syntax: 'SUMIF(조건범위, 조건, 합계범위)', desc: '조건 범위에서 조건 만족할 때 합계 범위 합계.', example: '한 조건 만족하는 것만 합계', tip: '순서: 조건범위→조건→합계범위' },
+        { name: 'SUMIFS', syntax: 'SUMIFS(합계범위, 조건범위1, 조건1, 조건범위2, 조건2…)', desc: '여러 조건을 모두 만족하는 합계 범위의 합계.', example: '두 조건 다 만족하는 것만 합계', tip: 'SUMIFS: 합계범위가 맨 앞!' }
+      ],
+      lookup: [
+        { name: 'CHOOSE', syntax: 'CHOOSE(K, 인수1, 인수2, …)', desc: 'K가 1이면 인수1, 2면 인수2 … 반환.', example: '=CHOOSE(2,"금","은","동") → 은', tip: 'K번째 인수 고르기' },
+        { name: 'VLOOKUP', syntax: 'VLOOKUP(기준셀, 참조범위, 열번호, 옵션)', desc: '참조범위에서 기준값이 있는 행을 찾고, 열번호번째 열 값을 반환. 옵션 0=정확히, 1=유사.', example: '문자 기준이면 옵션 0, 숫자면 0 또는 1', tip: 'V=세로. 자동채우기 시 참조범위 $ 고정' },
+        { name: 'HLOOKUP', syntax: 'HLOOKUP(기준셀, 참조범위, 행번호, 옵션)', desc: '참조범위에서 기준값이 있는 열을 찾고, 행번호번째 행 값을 반환. 옵션 0=정확히, 1=유사.', example: '문자면 0, 숫자면 보통 1', tip: 'H=가로. 행 번호로 찾기' },
+        { name: 'MATCH', syntax: 'MATCH(찾을값, 범위, 옵션)', desc: '범위에서 찾을값의 위치(몇 번째). 옵션 0=정확히, 1=유사.', example: '정확히=0, 유사=1 (컴활 암기)', tip: '위치(순번)만 반환' },
+        { name: 'INDEX', syntax: 'INDEX(범위, 행번호, 열번호)', desc: '범위 안에서 (행번호, 열번호) 위치의 값을 반환.', example: 'MATCH로 행·열 번호 구한 뒤 INDEX로 값 찾기', tip: '행번호, 열번호만큼 들어가서 값' }
+      ],
+      stats: [
+        { name: 'AVERAGE', syntax: 'AVERAGE(범위)', desc: '평균.', example: '=AVERAGE(3,4,5) → 4', tip: '기본 평균' },
+        { name: 'AVERAGEIF', syntax: 'AVERAGEIF(조건범위, 조건, 평균범위)', desc: '조건 만족하는 셀에 해당하는 평균범위의 평균.', example: '한 조건 만족하는 것만 평균', tip: 'SUMIF와 인자 순서 같음' },
+        { name: 'AVERAGEIFS', syntax: 'AVERAGEIFS(평균범위, 조건범위1, 조건1, …)', desc: '모든 조건을 만족하는 평균범위의 평균.', example: '여러 조건 다 만족할 때 평균', tip: '평균범위가 맨 앞' },
+        { name: 'COUNT', syntax: 'COUNT(범위)', desc: '숫자·날짜·시간 셀 개수(문자 제외).', example: '=COUNT(3,"2021-4-4","EBS","12:30") → 3', tip: '숫자형만 셈' },
+        { name: 'COUNTA', syntax: 'COUNTA(범위)', desc: '값이 있는 셀 개수(공백 제외 전부).', example: '위 예시 → 4', tip: 'A=전부, 빈칸만 제외' },
+        { name: 'COUNTBLANK', syntax: 'COUNTBLANK(범위)', desc: '빈 셀 개수.', example: '빈칸 개수', tip: 'BLANK=빈칸' },
+        { name: 'COUNTIF', syntax: 'COUNTIF(범위, 조건)', desc: '조건 만족하는 셀 개수.', example: '=COUNTIF(A2:A7,"이몽룡")', tip: '한 조건 개수' },
+        { name: 'COUNTIFS', syntax: 'COUNTIFS(조건범위1, 조건1, 조건범위2, 조건2…)', desc: '모든 조건을 만족하는 셀 개수.', example: '두 조건 다 만족하는 개수', tip: 'IFS=여러 조건' },
+        { name: 'MAX', syntax: 'MAX(범위)', desc: '최대값.', example: '=MAX(7,6,3,9,2) → 9', tip: '최댓값' },
+        { name: 'MIN', syntax: 'MIN(범위)', desc: '최소값.', example: '=MIN(7,6,3,9,2) → 2', tip: '최솟값' },
+        { name: 'LARGE', syntax: 'LARGE(범위, K)', desc: 'K번째로 큰 값.', example: 'LARGE(범위, 3) → 3번째로 큰 값', tip: 'LARGE=큰 순서' },
+        { name: 'SMALL', syntax: 'SMALL(범위, K)', desc: 'K번째로 작은 값.', example: 'SMALL(범위, 3) → 3번째로 작은 값', tip: 'SMALL=작은 순서' },
+        { name: 'RANK.EQ', syntax: 'RANK.EQ(기준셀, 범위, 옵션)', desc: '기준셀이 범위에서 몇 등인지. 옵션 0=높은수 1등(내림), 1=낮은수 1등(오름차).', example: '옵션 0: 1등이 최고점', tip: 'EQ=동점 같은 순위' },
+        { name: 'MODE', syntax: 'MODE(범위)', desc: '가장 많이 나온 값(최빈값).', example: '=MODE(3,2,3,2,4,3) → 3', tip: 'MODE=최빈값' },
+        { name: 'MEDIAN', syntax: 'MEDIAN(범위)', desc: '중간값(중앙값).', example: '=MEDIAN(3,5,11,6,12) → 6', tip: 'MEDIAN=중앙' },
+        { name: 'STDEV', syntax: 'STDEV(범위)', desc: '표준편차.', example: '=STDEV(8,2,13,9,12)', tip: 'STDEV=표준편차' },
+        { name: 'VAR', syntax: 'VAR(범위)', desc: '분산.', example: '=VAR(8,2,13,9,12) → 18.7', tip: 'VAR=분산' }
+      ]
+    };
+
+    // 실전 문제 데이터: 여기 PROBLEMS에 블로그의 문제 100개를 직접 채워 넣어 사용합니다.
+    // 지금은 1~5번 문제만 등록해 두었습니다.
+    const PROBLEMS = [
+      {
+        id: 1,
+        title: '거래처명 조건에 따른 판매금액 평균 (정수)',
+        text: '[표1]에서 거래처명[A3:A9]이 \"삼화페인트\"인 거래처의 판매금액[D3:D9] 평균을 정수로 [D11] 셀에 계산하시오.\n▶ SUMIF, COUNTIF, INT 함수 사용',
+        functions: ['SUMIF', 'COUNTIF', 'INT'],
+        source: 'https://blog.naver.com/kkh16633/223827335934',
+        memo: '조건에 맞는 평균을 구한 뒤 INT로 정수 처리'
+      },
+      {
+        id: 2,
+        title: '입실·퇴실시간으로 이용시간 계산',
+        text: '[표2]에서 입실시간[G3:G10]과 퇴실시간[H3:H10]을 이용하여 이용시간[I3:I10]을 계산하시오.\n▶ 이용시간 = 퇴실시간 - 입실시간, 단 \"퇴실시간 - 입실시간\"의 \"분\"이 30분을 초과한 경우 이용시간에 1을 더하시오. (예: 이용시간이 2:00 → 2시간, 2:40 → 3시간)\n▶ IF, HOUR, MINUTE 함수와 연산자 사용',
+        functions: ['IF', 'HOUR', 'MINUTE'],
+        source: 'https://blog.naver.com/kkh16633/223827335934',
+        memo: '시간 차이를 구하고, 분이 30분 초과일 때 1시간 올림'
+      },
+      {
+        id: 3,
+        title: '이메일에서 @ 앞의 회원ID 추출',
+        text: '[표3]에서 이메일주소[D15:D24] 영역에서 @앞에 입력된 글자만을 추출하여 회원ID[C15:C24] 영역에 표시하시오.\n▶ 표시 예 : Juho1@naver.net → Juho1\n▶ MID, SEARCH 함수 사용',
+        functions: ['MID', 'SEARCH'],
+        source: 'https://blog.naver.com/kkh16633/223827335934',
+        memo: 'SEARCH로 @ 위치 찾고 MID로 앞부분만 추출'
+      },
+      {
+        id: 4,
+        title: '전체 평균과 서울팀 평균 차이',
+        text: '[표4]에서 개인점수[H15:H23]의 평균에서 소속팀이 \"서울\"에 해당하는 평균값을 뺀 차이값을 [I23] 셀에 표시하시오.\n▶ AVERAGE, DAVERAGE 함수 사용',
+        functions: ['AVERAGE', 'DAVERAGE'],
+        source: 'https://blog.naver.com/kkh16633/223827335934',
+        memo: '전체 평균 - 조건(서울팀) 평균'
+      },
+      {
+        id: 5,
+        title: '제품코드와 판매량으로 판매금액 계산',
+        text: '[표5]에서 제품코드[A28:A35]와 제품 코드별[A39:C43] 그리고 판매량[C28:C35]을 이용하여 판매금액[D28:D35]을 계산하시오.\n▶ 판매금액 = 판매량 × 판매단가\n▶ VLOOKUP, RIGHT 함수 사용',
+        functions: ['VLOOKUP', 'RIGHT'],
+        source: 'https://blog.naver.com/kkh16633/223827335934',
+        memo: 'RIGHT로 코드 일부 추출 후 VLOOKUP으로 단가 찾기'
+      },
+      {
+        id: 6,
+        title: '지점코드 첫 글자로 지역 구분',
+        text: '지점코드[A3:A9]의 앞 한 글자를 기준으로 지역[E3:E9]에 표시하시오.\n▶ 앞 한 글자가 "S" 또는 "K"이면 "수도권", "D" 또는 "B"이면 "경상도", 그 외에는 "전라도"\n▶ IFS, OR, LEFT 함수 사용',
+        functions: ['IFS', 'OR', 'LEFT'],
+        source: '',
+        memo: 'LEFT로 첫 글자 추출 후 IFS·OR로 조건 분기'
+      },
+      {
+        id: 7,
+        title: '중간·기말 평균으로 등급 표시',
+        text: '중간고사와 기말고사 점수의 평균을 구하여 등급평가기준표[H12:M14]를 참조하여 등급[J3:J9]에 표시하시오.\n▶ 시험 평균 = (중간고사 + 기말고사) / 2\n▶ 95 이상 A+, 90 이상 A, 80 이상 B, 70 이상 C, 60 이상 D, 0 이상 F\n▶ HLOOKUP, AVERAGE 함수 사용',
+        functions: ['HLOOKUP', 'AVERAGE'],
+        source: '',
+        memo: 'AVERAGE로 평균 구한 뒤 HLOOKUP으로 등급 조회'
+      },
+      {
+        id: 8,
+        title: '생산B 부서 생산량 합계(십의 자리 내림)',
+        text: '부서[B18:B25]가 "생산B"인 생산수량[C18:C25]의 합계를 계산하여 [E25] 셀에 표시하시오.\n▶ 합계값은 십의 자리에서 내림하여 표시 (예: 1,234 → 1,230)\n▶ 조건은 [D24:D25] 범위에 입력\n▶ ROUNDDOWN, DSUM 함수 사용',
+        functions: ['ROUNDDOWN', 'DSUM'],
+        source: '',
+        memo: 'DSUM으로 조건 만족 합계 후 ROUNDDOWN( , -1)'
+      },
+      {
+        id: 9,
+        title: '서울 제외·40점 이상 개인점수 평균(소수 첫째자리)',
+        text: '소속팀[H18:H27]이 "서울"이 아니고 개인점수가 40 이상인 경우의 개인점수[I18:I27] 평균을 [K28] 셀에 표시하시오.\n▶ 소수 첫째 자리에서 반올림하여 표시\n▶ ROUND, AVERAGEIFS 함수 사용',
+        functions: ['ROUND', 'AVERAGEIFS'],
+        source: '',
+        memo: 'AVERAGEIFS로 조건 두 개 만족 평균 후 ROUND( , 1)'
+      },
+      {
+        id: 10,
+        title: '주민등록번호로 성별·생년월일 표시',
+        text: '주민등록번호[B32:B37]를 이용하여 성별[D32:D37]과 생년월일[E32:E37]을 표시하시오.\n▶ 성별: 앞에서 8번째 자리 숫자가 짝수면 "여자", 홀수면 "남자"\n▶ 생년: 8번째 자리가 2보다 크면 2000년대, 그 외(1 또는 2)면 1900년대\n▶ IF, DATE, MID, MOD 함수와 & 연산자 사용',
+        functions: ['IF', 'DATE', 'MID', 'MOD'],
+        source: '',
+        memo: 'MID로 8번째 자리·년월일 추출, MOD로 성별, DATE로 날짜 조합'
+      },
+      {
+        id: 11,
+        title: '1·2·3주 모두 출석이면 개근 표시',
+        text: '[표1]에서 1주차[B3:B12], 2주차[C3:C12], 3주차[D3:D12]가 모두 출석한 경우에만 출석상태[E3:E12]에 "개근"을 표시하고, 그렇지 않으면 빈칸으로 표시하시오.\n▶ IF, COUNTBLANK 함수 사용',
+        functions: ['IF', 'COUNTBLANK'],
+        source: '',
+        memo: 'COUNTBLANK로 빈칸 개수 확인 후 IF로 개근/빈칸 분기'
+      },
+      {
+        id: 12,
+        title: '최단 기록을 시·분·초 형식으로 표시',
+        text: '[표2]에서 선수기록[I3:I12] 중 가장 빠른 기록을 [K10] 셀에 표시하시오.\n▶ 표시 예: 2:11:46 → "2시간11분46초"\n▶ HOUR, MINUTE, SECOND, SMALL 함수와 & 연산자 사용',
+        functions: ['HOUR', 'MINUTE', 'SECOND', 'SMALL'],
+        source: '',
+        memo: 'SMALL(범위,1)로 최소값(최단) 구한 뒤 HOUR·MINUTE·SECOND로 분해 후 &로 연결'
+      },
+      {
+        id: 13,
+        title: '승진 대상자 비율 계산',
+        text: '[표3]에서 출석점수[C16:C22]와 시험점수[D16:D22]가 모두 80점 이상이고, 총점[E16:E22]이 전체 총점 평균을 초과하는 직원을 승진 대상으로 한다. 승진 대상자 비율을 계산하여 [E23] 셀에 표시하시오.\n▶ 승진률 = (승진 조건을 모두 만족하는 인원 수) / (전체 직원 수)\n▶ COUNTIFS, AVERAGE, COUNTA 함수 사용',
+        functions: ['COUNTIFS', 'AVERAGE', 'COUNTA'],
+        source: '',
+        memo: 'COUNTIFS로 조건 만족 인원, COUNTA로 전체 인원, 나눈 값이 승진률'
+      },
+      {
+        id: 14,
+        title: '보너스점수로 보너스점수등급 표시',
+        text: '[표4]에서 무주택기간, 부양가족수, 청약가입기간을 이용하여 보너스점수를 계산하고, 보너스점수등급표를 참조하여 보너스점수등급[K16:K24]에 표시하시오.\n▶ 보너스점수 = 무주택기간 + 부양가족수 + 청약가입기간\n▶ 0점 이상 40점 미만: E, 40점 이상 50점 미만: D, 50점 이상 60점 미만: C, 60점 이상 70점 미만: B, 70점 이상: A\n▶ HLOOKUP, SUM 함수 사용',
+        functions: ['HLOOKUP', 'SUM'],
+        source: '',
+        memo: 'SUM으로 보너스점수 구한 뒤 HLOOKUP으로 등급표 참조'
+      },
+      {
+        id: 15,
+        title: '누적포인트 최대인 고객의 고객코드 표시',
+        text: '[표5]에서 누적포인트[C27:C33]가 가장 높은 고객의 고객코드[D27:D33]를 [D34] 셀에 표시하시오.\n▶ HLOOKUP, VLOOKUP, SMALL, LARGE 중 적절한 함수를 선택하여 사용',
+        functions: ['VLOOKUP', 'LARGE'],
+        source: '',
+        memo: 'LARGE로 최대 포인트 구한 뒤 INDEX·MATCH 또는 VLOOKUP으로 해당 고객코드 찾기'
+      },
+      {
+        id: 16,
+        title: '생년월일로 요일 표시(월=1, 요일 문자열)',
+        text: '[표1]에서 생년월일[B3:B9]을 이용하여 요일[C3:C9]에 표시하시오.\n▶ 요일을 구할 때 월요일을 1로 지정하고, 요일은 "토요일"처럼 문자열로 표시 (예: 토요일)\n▶ CHOOSE, WEEKDAY 함수 사용',
+        functions: ['CHOOSE', 'WEEKDAY'],
+        source: '',
+        memo: 'WEEKDAY(날짜,2)로 월=1~일=7 구한 뒤 CHOOSE로 요일 문자열 반환'
+      },
+      {
+        id: 17,
+        title: '근속 10년 미만·2023·2024 중 40 이상 있으면 ★ 표시',
+        text: '[표2]에서 근속연수가 10년 미만이고, 2023년과 2024년 중 한 번이라도 40 이상인 경우 비고[I3:I9]에 "★"를 표시하고, 그렇지 않으면 빈칸으로 표시하시오.\n▶ IF, AND, COUNTIF 함수 사용',
+        functions: ['IF', 'AND', 'COUNTIF'],
+        source: '',
+        memo: 'AND(근속<10, COUNTIF 2023·2024 중 40이상 존재) 후 IF로 ★/빈칸'
+      },
+      {
+        id: 18,
+        title: '경리부 영어 80 이상 또는 관리부 컴퓨터 90 이상 점수 합계 정수 평균',
+        text: '[표3]에서 부서[B13:B20]가 "경리부"이고 영어점수[C13:C20]가 80점 이상인 경우, 또는 부서가 "관리부"이고 컴퓨터점수[D13:D20]가 90점 이상인 경우의 점수 합계의 평균을 정수로 계산하여 [F20] 셀에 표시하시오.\n▶ 조건은 [F13:H15] 범위에 입력\n▶ INT, DAVERAGE 함수 사용',
+        functions: ['INT', 'DAVERAGE'],
+        source: '',
+        memo: 'DAVERAGE로 조건(경리부+영어80 / 관리부+컴퓨터90) 만족 평균, INT로 정수'
+      },
+      {
+        id: 19,
+        title: '구매횟수 최빈값인 고객의 총구매금액 합계',
+        text: '[표4]에서 구매횟수[B24:B30]가 가장 많이 나온 값(최빈값)인 고객의 총구매금액[D24:D30] 합계를 [D31] 셀에 표시하시오.\n▶ SUMIF, MODE.SNGL 함수 사용',
+        functions: ['SUMIF', 'MODE.SNGL'],
+        source: '',
+        memo: 'MODE.SNGL로 최빈 구매횟수 구한 뒤 SUMIF로 해당 고객 총구매금액 합계'
+      },
+      {
+        id: 20,
+        title: '차량번호 끝자리로 운행제한 요일표 참조해 운휴일 표시',
+        text: '[표5]에서 차량번호[F24:F28]의 끝 한 자리 숫자를 참조하여 <운행제한 요일표>를 적용한 운휴일[G24:G28]에 표시하시오.\n▶ 끝자리 1·6: 월요일, 2·7: 화요일, 3·8: 수요일, 4·9: 목요일, 5·0: 금요일\n▶ VLOOKUP, MOD, RIGHT 함수 사용',
+        functions: ['VLOOKUP', 'MOD', 'RIGHT'],
+        source: '',
+        memo: 'RIGHT로 끝 한 자리 추출, MOD로 0~9 정리 후 VLOOKUP으로 요일표 참조'
+      },
+      {
+        id: 21,
+        title: '평균값으로 등급 표시(수·우·미·양·가)',
+        text: '[표1]에서 평균값[E3:E12]을 기준으로 등급[F3:F12]에 표시하시오.\n▶ 90점 이상: 수, 80점 이상: 우, 70점 이상: 미, 60점 이상: 양, 60점 미만: 가\n▶ IFS 함수 사용',
+        functions: ['IFS'],
+        source: '',
+        memo: 'IFS(평균>=90,"수", 평균>=80,"우", ...)'
+      },
+      {
+        id: 22,
+        title: '대전 지점 판매금액 합계를 백 단위 올림',
+        text: '[표2]에서 거래처가 "대전"인 판매금액의 합계를 계산하여 [J13] 셀에 표시하시오.\n▶ 조건은 [H12:H13] 범위에 입력하고, 합계는 백의 자리에서 올림하여 표시 (예: 79,812,320 → 79,813,000)\n▶ DSUM, DAVERAGE, ROUNDUP, ROUNDDOWN 중 적절한 함수 사용',
+        functions: ['DSUM', 'ROUNDUP'],
+        source: '',
+        memo: 'DSUM으로 대전 조건 만족 합계 후 ROUNDUP( , -3)으로 백 단위 올림'
+      },
+      {
+        id: 23,
+        title: '기록 순위 1·2·3위만 표시, 나머지 빈칸',
+        text: '[표3]에서 기록[C17:C24]을 기준으로 순위[D17:D24]에 표시하시오.\n▶ 가장 짧은 기록이 1위, 두 번째가 2위, 세 번째가 3위이고, 나머지 순위는 빈칸으로 표시\n▶ IF, CHOOSE, RANK.EQ 함수 사용',
+        functions: ['IF', 'CHOOSE', 'RANK.EQ'],
+        source: '',
+        memo: 'RANK.EQ로 순위 구한 뒤 IF·CHOOSE로 1~3위만 "N위", 나머지 ""'
+      },
+      {
+        id: 24,
+        title: '가입일로부터 오늘까지 경과일 수',
+        text: '[표4]에서 가입일[H17:H24]부터 오늘까지의 경과일 수를 계산하여 [I17:I24]에 표시하시오.\n▶ DAYS, TODAY 함수 사용',
+        functions: ['DAYS', 'TODAY'],
+        source: '',
+        memo: 'DAYS(TODAY(), 가입일) 또는 DAYS(종료일, 시작일)'
+      },
+      {
+        id: 25,
+        title: '제품코드 앞 두 글자로 제품구성표 참조해 단가 표시',
+        text: '[표5]에서 제품코드[B28:B37]와 제품구성표[B40:F42]를 이용하여 단가[E28:E37]를 계산하시오.\n▶ 제품구성표: 제품코드 앞 두 글자가 "MW"면 30, "MI"면 120, "MD"면 70, "KM"면 35, "HD"면 130\n▶ HLOOKUP, LEFT 함수 사용',
+        functions: ['HLOOKUP', 'LEFT'],
+        source: '',
+        memo: 'LEFT(제품코드,2)로 앞 두 글자 추출 후 HLOOKUP으로 제품구성표 참조'
+      },
+      {
+        id: 26,
+        title: '기록(초) 1·2·3위만 순위 표시, 나머지 빈칸',
+        text: '[표1]에서 기록(초)[C3:C10]이 가장 빠른 순서대로 순위[D3:D10]에 1위, 2위, 3위를 표시하고 나머지는 빈칸으로 표시하시오.\n▶ SWITCH, SMALL 함수 사용',
+        functions: ['SWITCH', 'SMALL'],
+        source: '',
+        memo: 'SMALL로 1·2·3번째 작은 값 구한 뒤 SWITCH로 1·2·3위만 표시'
+      },
+      {
+        id: 27,
+        title: '소속·출발·도착시간으로 이동시간(마스터면 +2분)',
+        text: '[표2]에서 소속[F3:F9], 출발시간[H3:H9], 도착시간[I3:I9]을 이용하여 이동시간[J3:J9]을 계산하시오.\n▶ 이동시간 = 도착시간 - 출발시간, 단 소속의 끝 세 글자가 "마스터"이면 이동시간에 2분을 더하시오.\n▶ IF, TIME, RIGHT 함수 사용',
+        functions: ['IF', 'TIME', 'RIGHT'],
+        source: '',
+        memo: 'RIGHT(소속,3)으로 마스터 여부 확인 후 IF로 2분 가산'
+      },
+      {
+        id: 28,
+        title: '업무점수 70 이상 80 미만 인원 수(명 단위 표시)',
+        text: '[표3]에서 업무점수[C14:C22]가 70점 이상 80점 미만인 인원 수를 계산하여 [B25] 셀에 표시하시오.\n▶ 표시 예: 3명\n▶ COUNT, COUNTIF와 & 연산자 사용',
+        functions: ['COUNT', 'COUNTIF'],
+        source: '',
+        memo: 'COUNTIF로 70이상 80미만 개수 구한 뒤 &"명"'
+      },
+      {
+        id: 29,
+        title: '자부담-기본공제 차이에 따라 필요서류(진단서/영수증/빈칸)',
+        text: '[표4]에서 자부담금액에서 기본공제를 뺀 차액이 100,000원 이상이면 필요서류[J14:J22]에 "진단서", 1,000원 이상이면 "영수증", 그 외에는 빈칸으로 표시하시오.\n▶ IFS 함수 사용',
+        functions: ['IFS'],
+        source: '',
+        memo: 'IFS(차이>=100000,"진단서", 차이>=1000,"영수증", TRUE,"")'
+      },
+      {
+        id: 30,
+        title: '2학년·사탐인 경우 평균 최대·최소를 한 셀에 표시',
+        text: '[표5]에서 학년이 2학년이고 과목구분이 "사탐"인 경우의 평균값 최대값과 최소값을 [E30] 셀에 표시하시오.\n▶ 표시 예: 85.05(최저60.12)\n▶ 조건은 [A28:D43] 범위 참조\n▶ DMAX, DMIN 함수와 & 연산자 사용',
+        functions: ['DMAX', 'DMIN'],
+        source: '',
+        memo: 'DMAX·DMIN으로 조건 만족 최대·최소 구한 뒤 &로 "최대(최저최소)" 형식'
+      },
+      {
+        id: 31,
+        title: '지역명 "중부"인 판매금액 합계(십의 자리 올림)',
+        text: '[표1]에서 지역[B3:B11]이 "중부"인 판매금액[C3:C11]의 합계를 [C13] 셀에 표시하시오.\n▶ 중부판매금액은 십의 자리에서 올림하여 백의 자리까지 표시 (예: 53,375 → 53,400)\n▶ ROUND, DSUM 함수 사용',
+        functions: ['ROUND', 'DSUM'],
+        source: '',
+        memo: 'DSUM으로 중부 조건 만족 합계 후 ROUND( , -2)로 십의 자리 올림'
+      },
+      {
+        id: 32,
+        title: '근무처·희망직업 공백 제거 후 대문자 붙여 닉네임',
+        text: '[표2]에서 근무처와 희망직업의 공백을 제거한 뒤 희망직업을 대문자로 붙여 체험관 닉네임[J3:J12]에 표시하시오.\n▶ 표시 예: 근무처 "종로", 희망직업 "chef" → 종로CHEF\n▶ UPPER, TRIM 함수와 & 연산자 사용',
+        functions: ['UPPER', 'TRIM'],
+        source: '',
+        memo: 'TRIM(근무처)&UPPER(TRIM(희망직업))'
+      },
+      {
+        id: 33,
+        title: '주문코드 앞 두 글자로 세트분류(과일/고기/기타)',
+        text: '[표3]에서 주문코드[A17:A24]의 앞 두 글자를 기준으로 세트분류[D17:D24]에 표시하시오.\n▶ 앞 두 글자 "FR" → 과일세트, "MT" → 고기세트, 그 외 → 기타세트\n▶ IFS, LEFT 함수 사용',
+        functions: ['IFS', 'LEFT'],
+        source: '',
+        memo: 'LEFT(주문코드,2)로 추출 후 IFS로 FR/MT/그외 분기'
+      },
+      {
+        id: 34,
+        title: '구매금액을 10000으로 나눈 나머지로 기부구분표 참조해 ★ 표시',
+        text: '[표4]에서 구매금액[I17:I25]을 10,000으로 나눈 나머지와 기부구분표[G29:I33]를 이용하여 기부[J17:J25]에 "★"를 표시하시오.\n▶ VLOOKUP, MOD 함수 사용',
+        functions: ['VLOOKUP', 'MOD'],
+        source: '',
+        memo: 'MOD(구매금액,10000)으로 나머지 구한 뒤 VLOOKUP으로 기부구분표 참조'
+      },
+      {
+        id: 35,
+        title: '학년별 평균점수 평균으로 수준표 참조해 평균수준 표시',
+        text: '[표5]에서 학년별 평균점수의 평균을 구하고 <수준표>를 참조하여 평균수준[E44:E46]에 표시하시오.\n▶ 80 이상 110 미만: 초보, 110 이상 145 미만: 중급, 145 이상: 고급\n▶ VLOOKUP, AVERAGEIF 함수 사용',
+        functions: ['VLOOKUP', 'AVERAGEIF'],
+        source: '',
+        memo: 'AVERAGEIF로 학년별 평균 구한 뒤 VLOOKUP으로 수준표 참조'
+      },
+      {
+        id: 36,
+        title: '사원·대리 기본급 평균의 차이(절댓값)',
+        text: '[표1]에서 직위[A3:A10]가 "사원"인 기본급[E3:E10]의 평균과 "대리"인 기본급의 평균의 차이를 절댓값으로 계산하여 [E13] 셀에 표시하시오.\n▶ ABS, SUMIF, COUNTIF 함수 사용',
+        functions: ['ABS', 'SUMIF', 'COUNTIF'],
+        source: '',
+        memo: 'SUMIF/COUNTIF로 사원·대리 평균 각각 구한 뒤 차이에 ABS'
+      },
+      {
+        id: 37,
+        title: '주민등록번호에서 생년월일 추출(19XX/20XX 조건)',
+        text: '[표2]에서 주민등록번호[I3:I12]를 이용하여 생년월일[J3:J12]에 표시하시오.\n▶ 주민등록번호에서 하이픈(-) 다음 자리가 "2" 이하이면 년도 앞에 "19", 그 외에는 "20"을 붙여 표시 (예: 920222-104**** → 1992년02월22일)\n▶ IF, MID, LEFT 함수와 & 연산자 사용',
+        functions: ['IF', 'MID', 'LEFT'],
+        source: '',
+        memo: 'MID로 7번째 자리 확인 후 19/20 결정, LEFT·MID로 년월일 추출 후 &로 연결'
+      },
+      {
+        id: 38,
+        title: '학과 "건축과"인 학생 영어점수 평균(소수 첫째자리 내림)',
+        text: '[표3]에서 학과[B17:B24]가 "건축과"인 학생의 영어점수[C17:C24] 평균을 계산하여 [B27] 셀에 표시하시오.\n▶ 조건은 [A26:A27] 범위에 입력하고, 평균은 소수 첫째 자리에서 내림하여 표시 (예: 87.65 → 87.6)\n▶ ROUND, ROUNDUP, ROUNDDOWN, DAVERAGE 중 적절한 함수 사용',
+        functions: ['ROUNDDOWN', 'DAVERAGE'],
+        source: '',
+        memo: 'DAVERAGE로 건축과 영어 평균 구한 뒤 ROUNDDOWN( , 1)'
+      },
+      {
+        id: 39,
+        title: '제품코드 첫 글자로 구분표 참조해 구분(S/N/M/그외)',
+        text: '[표4]에서 제품코드[F17:F24]의 첫 글자를 기준으로 <구분표>를 참조하여 구분[I17:I24]에 표시하시오.\n▶ 첫 글자 "S" → 꽃상자, "N" → 화분, "M" → 분재, 그 외 → 코드오류\n▶ IFERROR, HLOOKUP, LEFT 함수 사용',
+        functions: ['IFERROR', 'HLOOKUP', 'LEFT'],
+        source: '',
+        memo: 'LEFT로 첫 글자 추출 후 HLOOKUP 참조, IFERROR로 코드오류 처리'
+      },
+      {
+        id: 40,
+        title: '점수 순위 1위 최우수·2위 우수·나머지 빈칸',
+        text: '[표5]에서 점수[C32:C39]를 기준으로 순위[D32:D39]에 표시하시오.\n▶ 1위는 "최우수", 2위는 "우수", 그 외 순위는 빈칸으로 표시 (높은 점수가 1위)\n▶ CHOOSE, IFERROR, RANK.EQ 함수 사용',
+        functions: ['CHOOSE', 'IFERROR', 'RANK.EQ'],
+        source: '',
+        memo: 'RANK.EQ(옵션 0)로 순위 구한 뒤 CHOOSE/IF로 1→최우수, 2→우수, 나머지 ""'
+      },
+      {
+        id: 41,
+        title: '판매량이 중앙값 이상이면 우수, 아니면 빈칸',
+        text: '[표1]에서 판매량[C3:C10]이 해당 범위의 중앙값 이상이면 [D3:D10]에 "우수"를 표시하고, 그렇지 않으면 빈칸으로 표시하시오.\n▶ IF, MEDIAN 함수 사용',
+        functions: ['IF', 'MEDIAN'],
+        source: '',
+        memo: 'MEDIAN으로 중앙값 구한 뒤 IF(판매량>=중앙값,"우수","")'
+      },
+      {
+        id: 42,
+        title: '제품코드 앞 6자리(YYMMDD)로 구매등록일자 생성',
+        text: '[표2]에서 제품코드[F3:F11]의 앞 6글자는 순서대로 년(2자리)·월(2자리)·일(2자리)이다. 추출한 년도에 2000을 더한 뒤 구매등록일자를 만들어 [J3:J11]에 표시하시오.\n▶ DATE, LEFT, MID 함수 사용',
+        functions: ['DATE', 'LEFT', 'MID'],
+        source: '',
+        memo: 'LEFT·MID로 년월일 추출, 년+2000 후 DATE(년,월,일)'
+      },
+      {
+        id: 43,
+        title: '등록일자의 요일을 요일구분표 참조해 표시(월=1)',
+        text: '[표3]에서 등록일자[C15:C22]를 요일구분표[F15:G22]를 참조하여 등록요일[D15:D22]에 표시하시오.\n▶ 요일을 구할 때 월요일을 1로 지정\n▶ VLOOKUP, WEEKDAY 함수 사용',
+        functions: ['VLOOKUP', 'WEEKDAY'],
+        source: '',
+        memo: 'WEEKDAY(등록일자,2)로 월=1~일=7 구한 뒤 VLOOKUP으로 요일명'
+      },
+      {
+        id: 44,
+        title: '통조림 판매량 비율(통조림 합계/전체 합계)',
+        text: '[표4]에서 구분이 "통조림"인 판매량의 합계를 전체 판매량 합계로 나눈 비율을 [D26] 셀에 표시하시오.\n▶ 통조림 비율 = 통조림 판매량 합계 / 전체 판매량 합계\n▶ SUMIF, SUM 함수 사용',
+        functions: ['SUMIF', 'SUM'],
+        source: '',
+        memo: 'SUMIF(구분,"통조림",판매량)/SUM(판매량)'
+      },
+      {
+        id: 45,
+        title: '22~24년 판매량 표준편차가 전체보다 크면 편차큼',
+        text: '[표5]에서 선물세트명별 22~24년 판매량의 표준편차가 전체 판매량 표준편차보다 크면 [J27:J33]에 "편차큼"을 표시하고, 그렇지 않으면 빈칸으로 표시하시오.\n▶ IF, STDEV.S 함수 사용',
+        functions: ['IF', 'STDEV.S'],
+        source: '',
+        memo: 'STDEV.S로 그룹별·전체 표준편차 구한 뒤 IF 비교'
+      },
+      {
+        id: 46,
+        title: '삼성상사·대림상사 구매수량 합계의 차이(절댓값)',
+        text: '[표1]에서 "삼성상사"와 "대림상사"의 구매수량 합계의 차이를 절댓값으로 계산하여 [F8] 셀에 표시하시오.\n▶ 공급처[D3:D11], 구매수량[C3:C11], 조건은 [F4:G5] 범위에 입력\n▶ ABS, DSUM 함수 사용',
+        functions: ['ABS', 'DSUM'],
+        source: '',
+        memo: 'DSUM으로 각 상사 구매수량 합계 구한 뒤 차이에 ABS'
+      },
+      {
+        id: 47,
+        title: '누적초과근무 합계에 따라 보통/과다/경고 표시',
+        text: '[표2]에서 누적초과근무[K3:K9]의 합계에 따라 누적초과근무총계[L3:L9]에 표시하시오.\n▶ 200 이상: 경고, 120 이상: 과다, 50 이상: 보통, 50 미만: 빈칸\n▶ IF, SUM 함수 사용',
+        functions: ['IF', 'SUM'],
+        source: '',
+        memo: 'SUM으로 합계 구한 뒤 IF 중첩(200→경고, 120→과다, 50→보통, "" )'
+      },
+      {
+        id: 48,
+        title: '총생산량 최대인 공장명 표시',
+        text: '[표3]에서 총생산량[E15:E22]이 가장 큰 공장의 공장명[A15:A22]을 [E23] 셀에 표시하시오.\n▶ INDEX, MATCH, MAX 함수 사용',
+        functions: ['INDEX', 'MATCH', 'MAX'],
+        source: '',
+        memo: 'MAX로 최대값, MATCH로 위치 찾은 뒤 INDEX로 공장명'
+      },
+      {
+        id: 49,
+        title: '제품코드 앞4자리+제품명 끝1자리로 단가 조회 후 판매금액',
+        text: '[표4]에서 제품코드[G15:G21]의 앞 4글자와 제품명[H15:H21]의 마지막 1글자를 붙여 제품번호를 만든 뒤, 제품단가표를 참조하여 단가를 구하고 판매수량과 곱해 판매금액[J15:J21]에 표시하시오.\n▶ 판매금액 = 판매수량 × 단가\n▶ VLOOKUP, LEFT, RIGHT와 & 연산자 사용',
+        functions: ['VLOOKUP', 'LEFT', 'RIGHT'],
+        source: '',
+        memo: 'LEFT(코드,4)&RIGHT(제품명,1)로 제품번호 → VLOOKUP 단가 → 수량×단가'
+      },
+      {
+        id: 50,
+        title: '교육점수×(1+보너스비율)+팀성과점수로 총점',
+        text: '[표5]에서 교육점수[B27:B35]에 등급별 보너스비율(A 10%, B 8%, C 5%, D 2%)과 팀별 성과점수(인사팀 15점 등)를 반영하여 총점[E27:E35]을 계산하시오.\n▶ 총점 = 교육점수 × (1 + 보너스비율) + 팀성과점수\n▶ HLOOKUP, MID 함수 사용',
+        functions: ['HLOOKUP', 'MID'],
+        source: '',
+        memo: 'HLOOKUP으로 등급별 보너스·팀별 성과점수 조회 후 식 적용'
+      },
+      {
+        id: 51,
+        title: '점수 순위 1~3위만 ★ 표시(우수사원), 나머지 빈칸',
+        text: '[표1]에서 점수[C3:C10]를 기준으로 순위를 구하여 우수사원[D3:D10]에 표시하시오.\n▶ 1~3위는 "★", 그 외 순위는 빈칸\n▶ CHOOSE, RANK.EQ, IFERROR 함수 사용',
+        functions: ['CHOOSE', 'RANK.EQ', 'IFERROR'],
+        source: '',
+        memo: 'RANK.EQ로 순위 구한 뒤 CHOOSE/IF로 1~3만 ★'
+      },
+      {
+        id: 52,
+        title: '5월전기량·전월차로 할인율표 참조 후 할인량',
+        text: '[표2]에서 5월전기량[H3:H9]과 4월전기량[G3:G9]의 차(전월차전기량)로 [할인율표]의 할인율을 참조하여 할인량[I3:I9]을 계산하시오.\n▶ 할인량 = 5월전기량 × (1 - 할인율)\n▶ HLOOKUP 함수 사용',
+        functions: ['HLOOKUP'],
+        source: '',
+        memo: '전월차로 할인율표 조회 후 5월전기량×(1-할인율)'
+      },
+      {
+        id: 53,
+        title: '접수코드 5번째 글자로 대출금리표 참조',
+        text: '[표3]에서 접수코드의 앞에서 5번째 글자를 기준으로 [A23:C27] 범위의 표를 참조하여 대출금리[C15:C20]에 표시하시오.\n▶ VLOOKUP, MID 함수 사용',
+        functions: ['VLOOKUP', 'MID'],
+        source: '',
+        memo: 'MID(접수코드,5,1)로 키 추출 후 VLOOKUP'
+      },
+      {
+        id: 54,
+        title: '도서코드 B002 또는 B004인 도서 수(권 단위)',
+        text: '[표4]에서 도서코드[F15:F25]가 "B002" 또는 "B004"인 도서 수를 계산하여 도서수[H27]에 표시하시오.\n▶ 표시 예: 4권\n▶ COUNTIF와 & 연산자 사용',
+        functions: ['COUNTIF'],
+        source: '',
+        memo: 'COUNTIF(B002)+COUNTIF(B004) 후 &"권"'
+      },
+      {
+        id: 55,
+        title: '계획서·작품성 40이상·평점 60이상이면 합격',
+        text: '[표5]에서 계획서[B31:B36]와 작품성[C31:C36]이 모두 40점 이상이고, 평점[D31:D36]이 60점 이상이면 평가[E31:E36]에 "합격", 그렇지 않으면 "불합격"을 표시하시오.\n▶ IF, AND, COUNTIF 함수 사용',
+        functions: ['IF', 'AND', 'COUNTIF'],
+        source: '',
+        memo: 'AND(계획서>=40, 작품성>=40, 평점>=60) 후 IF 합격/불합격'
+      },
+      {
+        id: 56,
+        title: '총점 평균 이상인 점수 개수(명 단위)',
+        text: '[표1]에서 점수[C3:C10]가 총점 평균 이상인 셀 개수를 [D3] 셀에 표시하시오.\n▶ 표시 예: 2명\n▶ COUNTIF, AVERAGE와 & 연산자 사용',
+        functions: ['COUNTIF', 'AVERAGE'],
+        source: '',
+        memo: 'COUNTIF(점수,">="&AVERAGE(점수)) 후 &"명"'
+      },
+      {
+        id: 57,
+        title: '점수 순위 1·2위 본선진출, 3·4위 재시험, 나머지 탈락',
+        text: '[표2]에서 점수[J3:J8]를 기준으로 순위를 구하여 비고[K3:K8]에 표시하시오.\n▶ 1·2위: 본선진출, 3·4위: 재시험, 나머지: 탈락 (높은 점수가 1위)\n▶ IF, RANK.EQ 함수 사용',
+        functions: ['IF', 'RANK.EQ'],
+        source: '',
+        memo: 'RANK.EQ(옵션 0) 후 IF로 1·2→본선진출, 3·4→재시험, 나머지 탈락'
+      },
+      {
+        id: 58,
+        title: '적립금·적금·적금만기환급율표로 환급금',
+        text: '[표3]에서 적립금[A14:A20], 적금[B14:B20], 적금만기환급율표[E14:H20]를 이용하여 환급금[C14:C20]을 계산하시오.\n▶ 환급금 = 적금 × (1 + 환급율)\n▶ HLOOKUP, MATCH 함수 사용',
+        functions: ['HLOOKUP', 'MATCH'],
+        source: '',
+        memo: 'MATCH로 환급율 행/열 위치, HLOOKUP으로 환급율 조회 후 식'
+      },
+      {
+        id: 59,
+        title: '지역 서울인 총판매금액 평균(천 단위 올림)',
+        text: '[표4]에서 지역[A24:A31]이 "서울"인 총판매금액[E24:E31]의 평균을 계산하여 [H24] 셀에 표시하시오.\n▶ 조건은 [G23:G24] 범위에 입력하고, 평균은 천의 자리에서 올림 (예: 1,234,123 → 1,240,000)\n▶ DAVERAGE, ROUNDUP 함수 사용',
+        functions: ['DAVERAGE', 'ROUNDUP'],
+        source: '',
+        memo: 'DAVERAGE로 서울 조건 평균 후 ROUNDUP( , -3)'
+      },
+      {
+        id: 60,
+        title: '인라인 기록 상위 5명 시범단, 나머지 빈칸',
+        text: '[표5]에서 인라인기록[C35:C42]이 빠른 순 상위 5명만 [D35:D42]에 "시범단"을 표시하고 나머지는 빈칸으로 표시하시오.\n▶ IF, SMALL 함수 사용',
+        functions: ['IF', 'SMALL'],
+        source: '',
+        memo: 'SMALL로 5번째 작은 값(기준) 구한 뒤 IF(기록<=기준,"시범단","")'
+      },
+      {
+        id: 61,
+        title: '성별 남·등급 VIP인 누적포인트 평균',
+        text: '[표1]에서 성별[B3:B8]이 "남"이고 등급[E3:E8]이 "VIP"인 경우의 누적포인트 평균을 [E9] 셀에 표시하시오.\n▶ COUNTA, COUNTIF, COUNTIFS, AVERAGEIFS 중 적절한 함수 사용',
+        functions: ['AVERAGEIFS'],
+        source: '',
+        memo: 'AVERAGEIFS(평균범위, 성별범위,"남", 등급범위,"VIP")'
+      },
+      {
+        id: 62,
+        title: 'BMI 계산 후 비만도계산법 표 참조해 분류',
+        text: '[표2]에서 몸무게와 키를 이용하여 BMI를 계산하고 [비만도계산법] 표를 참조하여 BMI분류[K3:K10]에 표시하시오.\n▶ BMI = 몸무게 / (키/100)^2\n▶ BMI < 20: 저체중, 20~25: 정상, 25~30: 과체중, 30 이상: 비만\n▶ POWER, VLOOKUP 함수 사용',
+        functions: ['POWER', 'VLOOKUP'],
+        source: '',
+        memo: 'POWER(키/100,2)로 분모, BMI 계산 후 VLOOKUP으로 분류표 참조'
+      },
+      {
+        id: 63,
+        title: '시청비용 누적 합계로 등급(VIP/골드/일반)',
+        text: '[표3]에서 시청비용의 누적 합계에 따라 누적비용등급[D15:D22]에 표시하시오.\n▶ 누적 합계 70,000 이상: VIP, 50,000 이상: 골드, 그 외: 일반\n▶ IF, SUM 함수 사용',
+        functions: ['IF', 'SUM'],
+        source: '',
+        memo: 'SUM으로 누적 합계 구한 뒤 IF 중첩으로 등급 분기'
+      },
+      {
+        id: 64,
+        title: '코드·제조일·구분표 조합 후 대문자로 제품코드',
+        text: '[표4]에서 코드, 제조일자, 구분표 값을 조합하여 제품코드[J15:J22]에 표시하시오.\n▶ 제품코드 = 코드 & "-" & 제조일자의 월 & "-" & 구분표 값, 전체를 대문자로 (예: ha, 2024-11-01, se → HA-11-SE)\n▶ UPPER, MONTH와 & 연산자 사용',
+        functions: ['UPPER', 'MONTH'],
+        source: '',
+        memo: 'UPPER(코드&"-"&MONTH(제조일)&"-"&구분)'
+      },
+      {
+        id: 65,
+        title: '제조사코드 앞1자리+제품코드 뒤3자리로 제품명표 참조',
+        text: '[표5]에서 제조사코드[B27:B35]의 앞 한 글자와 제품코드[C27:C35]의 뒤 세 글자를 붙여 제품명표[F27:G33]를 참조하여 제품명[D27:D35]에 표시하시오.\n▶ VLOOKUP, LEFT, RIGHT와 & 연산자 사용',
+        functions: ['VLOOKUP', 'LEFT', 'RIGHT'],
+        source: '',
+        memo: 'LEFT(제조사,1)&RIGHT(제품코드,3)로 키 만들어 VLOOKUP'
+      },
+      {
+        id: 66,
+        title: '입사코드 4·5번째 글자로 근속연수(오늘 연도-입사년도)',
+        text: '[표1]에서 오늘 날짜[E1]의 연도를 구하고, 입사코드[A3:A10]의 4·5번째 글자(입사년도)를 이용하여 근속연수[E3:E10]를 계산하시오.\n▶ 입사코드 4번째 글자가 "9"이면 1900년대, 그 외에는 2000년대 적용 (예: SR-95-T1 → 1995년)\n▶ 근속연수 = 오늘 연도 - 입사년도\n▶ YEAR, IF, MID 함수 사용',
+        functions: ['YEAR', 'IF', 'MID'],
+        source: '',
+        memo: 'MID로 4·5번째 추출, IF(4번째="9",1900,2000)+MID로 입사년도 후 연도 차이'
+      },
+      {
+        id: 67,
+        title: '사원번호 7번째 글자로 부서(0 영업·1 생산·2 기획)',
+        text: '[표2]에서 사원번호[H3:H9]의 7번째 글자 한 자리를 기준으로 부서[J3:J9]에 표시하시오.\n▶ 7번째 "0" → 영업부, "1" → 생산부, "2" → 기획부\n▶ CHOOSE, MID 함수 사용',
+        functions: ['CHOOSE', 'MID'],
+        source: '',
+        memo: 'MID(사원번호,7,1)로 추출 후 CHOOSE(1+값,"영업부","생산부","기획부")'
+      },
+      {
+        id: 68,
+        title: '체중·신장으로 BMI 계산 후 저체중/정상/비만 분류',
+        text: '[표3]에서 체중[B14:B22]과 신장[C14:C22]을 이용하여 비만도[BMI]를 계산하고 분류하여 [D14] 등에 표시하시오.\n▶ 비만도 = 체중 / (신장/100)^2\n▶ 18 미만: 저체중, 18 이상 25 미만: 정상, 25 이상: 비만\n▶ IF, POWER 함수 사용',
+        functions: ['IF', 'POWER'],
+        source: '',
+        memo: 'POWER(신장/100,2)로 분모, BMI 후 IF 중첩 분류'
+      },
+      {
+        id: 69,
+        title: '출발·도착시간으로 요금(10분당 100원)',
+        text: '[표4]에서 출발시간[H14:H22]과 도착시간[I14:I22]을 이용하여 요금[J14:J22]을 계산하시오.\n▶ 요금 = 10분당 100원\n▶ HOUR, MINUTE 함수 사용',
+        functions: ['HOUR', 'MINUTE'],
+        source: '',
+        memo: '도착-출발 시간차(분) 구한 뒤 /10*100 또는 시간차를 10분 단위로'
+      },
+      {
+        id: 70,
+        title: '점수 순위로 반배치표 참조해 배정반 표시',
+        text: '[표5]에서 점수를 기준으로 순위를 구하고 반배치표[E25:F28]를 참조하여 배정반[C26:C31]에 표시하시오.\n▶ VLOOKUP, RANK.EQ, COLUMN 함수 사용',
+        functions: ['VLOOKUP', 'RANK.EQ', 'COLUMN'],
+        source: '',
+        memo: 'RANK.EQ로 순위 구한 뒤 VLOOKUP으로 반배치표에서 반 조회'
+      },
+      {
+        id: 71,
+        title: '판매량≥평균·재고<10인 제품 개수',
+        text: '[표1]에서 판매량[D3:D9]이 전체 평균 이상이고 재고[E3:E9]가 10 미만인 제품 개수를 [A11] 셀에 표시하시오.\n▶ COUNTIFS, AVERAGE와 & 연산자 사용',
+        functions: ['COUNTIFS', 'AVERAGE'],
+        source: '',
+        memo: 'COUNTIFS(판매량,">="&AVERAGE(판매량), 재고,"<10")'
+      },
+      {
+        id: 72,
+        title: '지점별 평균 판매액(천 단위 반올림)',
+        text: '[표2]에서 지점별 평균 판매액을 계산하여 [N4:N6]에 표시하시오.\n▶ 천의 자리에서 반올림 (예: 135,520 → 136,000)\n▶ ROUND, AVERAGEIF 함수 사용',
+        functions: ['ROUND', 'AVERAGEIF'],
+        source: '',
+        memo: 'AVERAGEIF로 지점별 평균 후 ROUND( , -3)'
+      },
+      {
+        id: 73,
+        title: '나이<19이고 2024 또는 2025 봉사 50 이상이면 ★',
+        text: '[표3]에서 나이[B15:B21]가 19 미만이고, 2024 봉사[C15:C21] 또는 2025 봉사[D15:D21]가 50 이상인 경우에만 [E15:E21]에 "★"를 표시하고 그렇지 않으면 빈칸으로 표시하시오.\n▶ IF, AND, COUNTIF 함수 사용',
+        functions: ['IF', 'AND', 'OR'],
+        source: '',
+        memo: 'IF(AND(나이<19, OR(2024>=50, 2025>=50)), "★", "")'
+      },
+      {
+        id: 74,
+        title: '지점재고>본사재고일 때 부족재고 또는 큰 값 표시',
+        text: '[표4]에서 지점재고[H15:H22]가 본사재고[I15:I22]보다 큰 경우 재고상태[J15:J22]에 부족재고(지점-본사)나 본사재고 중 큰 값을 표시하고, 그렇지 않으면 빈칸으로 표시하시오.\n▶ IF, MAX 함수 사용',
+        functions: ['IF', 'MAX'],
+        source: '',
+        memo: 'IF(지점>본사, MAX(지점-본사, 본사) 또는 부족재고값, "")'
+      },
+      {
+        id: 75,
+        title: '기획부 지원자 총점 최대·최소(최대(최소 N) 형식)',
+        text: '[표5]에서 지원부서[B26:B33]가 "기획부"인 지원자의 총점[F26:F33] 최대값과 최소값을 [F34] 셀에 표시하시오.\n▶ 조건은 [H33:H34] 범위에 입력, 표시 예: 100(최소 88)\n▶ DMAX, DMIN과 & 연산자 사용',
+        functions: ['DMAX', 'DMIN'],
+        source: '',
+        memo: 'DMAX·DMIN으로 기획부 조건 만족 최대·최소 후 &"(최소 "&최소&")"'
+      },
+      {
+        id: 76,
+        title: '주민등록번호에서 생년월일 추출',
+        text: '[표1]에서 주민등록번호[C3:C13]를 이용하여 생년월일[E3:E13]에 표시하시오.\n▶ 표시 예: 1994-05-10\n▶ DATE, MID 함수 사용',
+        functions: ['DATE', 'MID'],
+        source: '',
+        memo: 'MID로 년·월·일 자리 추출 후 DATE(년,월,일)'
+      },
+      {
+        id: 77,
+        title: '반별 성적 합계',
+        text: '[표2]에서 반별 성적 합계를 계산하여 [M7:M9]에 표시하시오.\n▶ SUMIF 함수와 절대 참조 사용',
+        functions: ['SUMIF'],
+        source: '',
+        memo: 'SUMIF(반범위, 반, 성적범위), 자동채우기 시 범위 $ 고정'
+      },
+      {
+        id: 78,
+        title: '출신고별 평균 성적으로 학점표 참조해 평균학점',
+        text: '[표3]에서 출신고별 성적[C17:C22]의 평균을 구하고 <학점표>를 참조하여 평균학점[E17:F22]에 표시하시오.\n▶ 90 이상 A, 80~89 B, 70~79 C, 60~69 D, 60 미만 F\n▶ VLOOKUP, AVERAGEIF 함수 사용',
+        functions: ['VLOOKUP', 'AVERAGEIF'],
+        source: '',
+        memo: 'AVERAGEIF로 출신고별 평균 구한 뒤 VLOOKUP으로 학점'
+      },
+      {
+        id: 79,
+        title: '지역 수원·용인인 처리비용 평균(만 단위 내림)',
+        text: '[표4]에서 지역[H17:H26]이 "수원" 또는 "용인"인 처리비용[K17:K26]의 평균을 계산하여 [K27] 셀에 표시하시오.\n▶ 조건은 [L25:L27] 범위에 입력, 천의 자리에서 내림하여 만의 자리까지 (예: 123,456 → 120,000)\n▶ DAVERAGE, ROUNDDOWN 함수 사용',
+        functions: ['DAVERAGE', 'ROUNDDOWN'],
+        source: '',
+        memo: 'DAVERAGE로 수원/용인 조건 평균 후 ROUNDDOWN( , -4)'
+      },
+      {
+        id: 80,
+        title: '필기·실기 모두 각 평균 이상이면 합격',
+        text: '[표5]에서 필기[C31:C40]가 필기 평균 이상이고 실기[D31:D40]가 실기 평균 이상인 경우에만 [E31:E40]에 "합격"을 표시하고 그렇지 않으면 빈칸으로 표시하시오.\n▶ IF, AND, AVERAGE 함수 사용',
+        functions: ['IF', 'AND', 'AVERAGE'],
+        source: '',
+        memo: 'IF(AND(필기>=AVERAGE(필기), 실기>=AVERAGE(실기)), "합격", "")'
+      },
+      {
+        id: 81,
+        title: '점수 순위 N위 표시, 순위 없으면 결석',
+        text: '[표1]에서 점수[D3:D9]를 기준으로 순위[E3:E9]에 표시하시오.\n▶ 높은 순(내림차순)으로 순위, "3위" 형식으로 표시하고 순위가 없으면 "결석" 표시\n▶ IFERROR, RANK.EQ와 & 연산자 사용',
+        functions: ['IFERROR', 'RANK.EQ'],
+        source: '',
+        memo: 'IFERROR(RANK.EQ&"위", "결석")'
+      },
+      {
+        id: 82,
+        title: '기말점수 평균·표준편차 정수로 한 셀에 표시',
+        text: '[표2]에서 기말점수[K3:K9]의 평균과 표준편차를 계산하여 [K10] 셀에 표시하시오.\n▶ 평균과 표준편차는 소수 이하 버리고 정수로, 형식 예: "평균:80 표준편차:8"\n▶ AVERAGE, STDEV.S, TRUNC과 & 연산자 사용',
+        functions: ['AVERAGE', 'STDEV.S', 'TRUNC'],
+        source: '',
+        memo: 'TRUNC(AVERAGE), TRUNC(STDEV.S) 후 &로 연결'
+      },
+      {
+        id: 83,
+        title: '기록 3번째로 빠른 값을 시·분·초 형식으로',
+        text: '[표3]에서 기록[D14:D21] 중 3번째로 빠른 기록을 [D22] 셀에 표시하시오.\n▶ 표시 예: 1:20:21 → "1시 20분 21초"\n▶ HOUR, MINUTE, SECOND, SMALL과 & 연산자 사용',
+        functions: ['HOUR', 'MINUTE', 'SECOND', 'SMALL'],
+        source: '',
+        memo: 'SMALL(기록,3)로 3번째 최소값 후 HOUR·MINUTE·SECOND로 분해'
+      },
+      {
+        id: 84,
+        title: '면접점수 90 이상이면 채용, 아니면 빈칸',
+        text: '[표4]에서 1·2·3일 참여(○) 횟수와 면접점수[K14:K22]를 이용하여, 면접점수가 90점 이상인 경우에만 [L14:L22]에 "채용"을 표시하고 그렇지 않으면 빈칸으로 표시하시오.\n▶ 점수 = 참여횟수 × 면접\n▶ IF, COUNTA 함수 사용',
+        functions: ['IF', 'COUNTA'],
+        source: '',
+        memo: 'COUNTA로 참여 횟수, IF(면접>=90,"채용","")'
+      },
+      {
+        id: 85,
+        title: '회사명·할인율표로 할인금액(백 단위 올림)',
+        text: '[표5]에서 회사명[B26:B35]과 [할인율]표[F28:G32]를 참조하여 할인금액[D26:D35]을 계산하시오.\n▶ 할인금액 = 금액 × 할인율, 십의 자리에서 올림하여 백의 자리까지 표시 (예: 25,678 → 25,700)\n▶ INDEX, MATCH, ROUNDUP 함수 사용',
+        functions: ['INDEX', 'MATCH', 'ROUNDUP'],
+        source: '',
+        memo: 'MATCH로 할인율 행/열, INDEX로 할인율 조회 후 금액×할인율, ROUNDUP( ,-2)'
+      },
+      {
+        id: 86,
+        title: '독해·듣기 전체 평균과 개인별 독해·듣기 평균 차이',
+        text: '[표1]에서 독해·듣기[D3:E8]의 전체 평균을 구하고, 개인별 독해 평균과 듣기 평균의 차이를 [F3:F8]에 표시하시오.\n▶ AVERAGE, DAVERAGE, SUMIF 중 적절한 함수 사용',
+        functions: ['AVERAGE'],
+        source: '',
+        memo: 'AVERAGE로 전체 평균, 개인별는 독해-듣기 또는 평균 차이'
+      },
+      {
+        id: 87,
+        title: '평균값 순위 1위 금메달·2위 은메달·3위 동메달',
+        text: '[표2]에서 평균값[K3:K10]을 기준으로 순위를 구하여 [L3:L10]에 표시하시오.\n▶ 1위: 금메달, 2위: 은메달, 3위: 동메달, 그 외: 빈칸 (높은 값이 1위)\n▶ IF, CHOOSE, RANK.EQ 함수 사용',
+        functions: ['IF', 'CHOOSE', 'RANK.EQ'],
+        source: '',
+        memo: 'RANK.EQ(옵션 0) 후 CHOOSE/IF로 1→금메달, 2→은메달, 3→동메달'
+      },
+      {
+        id: 88,
+        title: '지역 도시인 청소년 키 평균(정수 올림, Cm)',
+        text: '[표3]에서 지역[A12:A20]이 "도시"인 청소년의 키 평균을 계산하여 [D23] 셀에 표시하시오.\n▶ 조건은 [C22:C23] 범위에 입력, 소수 첫째 자리에서 올림하여 정수로 표시하고 "Cm" 붙임 (예: 167.8 → 168Cm)\n▶ DAVERAGE, ROUNDUP과 & 연산자 사용',
+        functions: ['DAVERAGE', 'ROUNDUP'],
+        source: '',
+        memo: 'DAVERAGE로 도시 조건 키 평균 후 ROUNDUP( ,0)&"Cm"'
+      },
+      {
+        id: 89,
+        title: '중간·기말 모두 80 이상 우수, 하나라도 70 이상 보통',
+        text: '[표4]에서 중간평가와 기말평가가 모두 80점 이상이면 "우수", 중간 또는 기말 중 하나라도 70점 이상이면 "보통", 그 외에는 빈칸으로 [L14:L23]에 표시하시오.\n▶ IF, AND, OR 함수 사용',
+        functions: ['IF', 'AND', 'OR'],
+        source: '',
+        memo: 'IF(AND(중간>=80,기말>=80),"우수", IF(OR(중간>=70,기말>=70),"보통",""))'
+      },
+      {
+        id: 90,
+        title: '현재연도-입사연도+직위별휴가+지역별휴가로 연차',
+        text: '[표5]에서 오늘 날짜의 연도와 입사일, 직위, 지점을 이용하여 연차[E27:E34]를 계산하시오.\n▶ 직위별휴가일수: 부장 4일, 과장 3일, 대리 2일, 사원 1일 / 지점 서울 5일, 그 외 8일\n▶ 연차 = 현재연도 - 입사연도 + 직위별 휴가일수 + 지점별 휴가일수\n▶ YEAR, HLOOKUP, IF 함수 사용',
+        functions: ['YEAR', 'HLOOKUP', 'IF'],
+        source: '',
+        memo: 'YEAR(TODAY())-YEAR(입사일)+HLOOKUP(직위)+IF(지점="서울",5,8)'
+      },
+      {
+        id: 91,
+        title: '성별 여·평균 90 이상인 학생 수(명)',
+        text: '[표1]에서 성별[B3:B11]이 "여"이면서 평균[E3:E11]이 90 이상인 학생 수를 [E12] 셀에 계산하시오.\n▶ 조건은 [G10:H12] 영역에 입력, 계산된 수 뒤에 "명"을 붙여 표시 (예: 2명)\n▶ DAVERAGE, DCOUNTA, DSUM 중 알맞은 함수와 & 연산자 사용',
+        functions: ['DCOUNTA', 'DAVERAGE', 'DSUM'],
+        source: '',
+        memo: 'DCOUNTA로 조건(여, 평균>=90) 만족하는 학생 수 & "명"'
+      },
+      {
+        id: 92,
+        title: '소속지점 북부·판매량 20 이상인 판매금액 합계(원)',
+        text: '[표2]에서 소속지점[K3:K9]이 "북부"이면서 판매량[L3:L9]이 20 이상인 사원들의 판매금액[M3:M9] 합계를 [M10] 셀에 표시하시오.\n▶ 계산된 숫자 뒤에 "원"을 붙여 표시 (예: 556000원)\n▶ COUNTIFS, SUMIFS, AVERAGEIFS 중 알맞은 함수와 & 연산자 사용',
+        functions: ['SUMIFS', 'COUNTIFS', 'AVERAGEIFS'],
+        source: '',
+        memo: 'SUMIFS(판매금액, 소속지점, "북부", 판매량, ">=20") & "원"'
+      },
+      {
+        id: 93,
+        title: '합계 1~3등만 1등·2등·3등, 나머지 공백',
+        text: '[표3]에서 합계[D16:D24]가 가장 높은 3명은 "1등", "2등", "3등" 순으로 [E16:E24]에 표시하고, 그 외에는 공백으로 표시하시오.\n▶ IF, RANK.EQ 함수와 & 연산자 사용',
+        functions: ['IF', 'RANK.EQ'],
+        source: '',
+        memo: 'RANK.EQ(0=내림) 후 IF(순위<=3, 순위&"등", "")'
+      },
+      {
+        id: 94,
+        title: '직업코드 왼쪽 한 자리로 직업명 조회',
+        text: '[표4]에서 직업코드[I16:I21]와 조견표[L16:M21]를 이용하여 직업[J16:J21]을 표시하시오.\n▶ 조견표: 왼쪽 한 자리 1→학생, 2→군인, 3→공무원, 4→교사, 5→회사원\n▶ VLOOKUP, LEFT, VALUE 함수 사용',
+        functions: ['VLOOKUP', 'LEFT', 'VALUE'],
+        source: '',
+        memo: 'LEFT(직업코드,1) 또는 VALUE(LEFT)로 코드 숫자화 후 VLOOKUP'
+      },
+      {
+        id: 95,
+        title: '사용요금÷1000 나머지로 ★ 개수 등급',
+        text: '[표5]에서 사용요금[B28:B36]을 1000으로 나눈 나머지의 기준표[E27:G32]를 이용하여 결과[C28:C36]를 표시하시오.\n▶ 나머지 0~200→★, 200~400→★★, 400~600→★★★, 600~800→★★★★, 800~999→★★★★★\n▶ VLOOKUP, MOD 함수 사용',
+        functions: ['VLOOKUP', 'MOD'],
+        source: '',
+        memo: 'MOD(사용요금,1000)으로 나머지 구한 뒤 VLOOKUP으로 별 개수'
+      },
+      {
+        id: 96,
+        title: '근속기간별 호봉·보너스(호봉×100000)',
+        text: '[표1]에서 기준표[F3:G7]를 참조하여 근속기간에 따른 호봉을 구한 후, 보너스를 계산하여 [D3:D9]에 표시하시오.\n▶ 호봉: 0~4년→1, 5~9년→2, 10~14년→3, 15년 이상→4 / 보너스 = 호봉 × 100000\n▶ MATCH 함수 사용',
+        functions: ['MATCH'],
+        source: '',
+        memo: 'MATCH(근속기간, 기준구간, 1)로 호봉 위치 구한 뒤 호봉×100000'
+      },
+      {
+        id: 97,
+        title: '제품코드 마지막 문자로 제품명(S/T/R)',
+        text: '[표2]에서 제품코드[A14:A22]의 마지막 문자를 이용하여 제품명[D14:D22]을 표시하시오.\n▶ 마지막 문자가 S→컴퓨터, T→프린터, R→스캐너\n▶ SWITCH, RIGHT 함수 사용',
+        functions: ['SWITCH', 'RIGHT'],
+        source: '',
+        memo: 'SWITCH(RIGHT(제품코드,1), "S","컴퓨터", "T","프린터", "R","스캐너")'
+      },
+      {
+        id: 98,
+        title: '우승 개수·등급표로 학교별 등급',
+        text: '[표3]에서 우승[I14:I21]의 개수와 등급표[K13:L16]를 이용하여 [결과표]의 학교[K19:K22]별 등급[L19:L22]을 표시하시오.\n▶ COUNTIF, VLOOKUP 함수 사용',
+        functions: ['COUNTIF', 'VLOOKUP'],
+        source: '',
+        memo: 'COUNTIF로 학교별 우승 개수 구한 뒤 등급표 VLOOKUP'
+      },
+      {
+        id: 99,
+        title: '생년월일로 태어난 요일(월요일 형식)',
+        text: '[표4]에서 생년월일[B26:B35]을 이용하여 태어난 요일[C26:C35]을 표시하시오.\n▶ 요일은 월요일부터 시작하는 2번 방식, "월요일"처럼 문자열 전체로 표시\n▶ IFS, WEEKDAY 함수 사용',
+        functions: ['IFS', 'WEEKDAY'],
+        source: '',
+        memo: 'WEEKDAY(생년월일, 2)로 1~7 구한 뒤 IFS로 월요일~일요일 매핑'
+      },
+      {
+        id: 100,
+        title: '응시번호 MOD 3으로 A반·B반·C반',
+        text: '[표5]에서 응시번호[H26:H34]를 이용하여 응시교실[I26:I34]에 표시하시오.\n▶ 응시번호를 3으로 나눈 나머지가 0→A반, 1→B반, 2→C반\n▶ CHOOSE, MOD 함수 사용',
+        functions: ['CHOOSE', 'MOD'],
+        source: '',
+        memo: 'CHOOSE(MOD(응시번호,3)+1, "A반", "B반", "C반") 또는 MOD+1로 CHOOSE'
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    function renderCategories() {
+      const wrap = document.getElementById('categories');
+      wrap.innerHTML = '<button class="cat-btn active" data-cat="all">전체</button>' +
+        CATEGORIES.map(c => `<button class="cat-btn" data-cat="${c.id}">${c.name}</button>`).join('');
+      wrap.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          wrap.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCategory = btn.dataset.cat;
+          filterAndRender();
+        });
+      });
+    }
+
+    function buildCard(catId, catColor, fn) {
+      const q = (s) => s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const tipHtml = fn.tip ? `<div class="card-tip"><strong>암기팁</strong> ${q(fn.tip)}</div>` : '';
+      return `
+        <div class="card" data-category="${catId}" data-name="${q(fn.name)}" data-desc="${q(fn.desc)}" data-tip="${q(fn.tip || '')}">
+          <div class="card-header">
+            <span class="card-name">${q(fn.name)}</span>
+            <span class="card-syntax">${q(fn.syntax)}</span>
+          </div>
+          <div class="card-desc">${q(fn.desc)}</div>
+          <div class="card-example">${q(fn.example)}</div>
+          ${tipHtml}
+        </div>`;
+    }
+
+    function filterAndRender() {
+      const searchVal = document.getElementById('search').value.trim().toLowerCase();
+      const mainEl = document.getElementById('main');
+      let html = '';
+      const catsToShow = currentCategory === 'all' ? CATEGORIES : CATEGORIES.filter(c => c.id === currentCategory);
+
+      catsToShow.forEach(cat => {
+        const fns = FUNCTIONS[cat.id] || [];
+        const filtered = searchVal
+          ? fns.filter(f => 
+              f.name.toLowerCase().includes(searchVal) ||
+              (f.desc && f.desc.toLowerCase().includes(searchVal)) ||
+              (f.tip && f.tip.toLowerCase().includes(searchVal)) ||
+              (f.syntax && f.syntax.toLowerCase().includes(searchVal))
+            )
+          : fns;
+
+        if (filtered.length === 0 && (currentCategory !== 'all' || searchVal)) return;
+
+        html += `<section class="category-section visible" data-category="${cat.id}">`;
+        html += `<h2 class="category-title"><span class="dot" style="background:${cat.color}"></span>${cat.name}</h2>`;
+
+        if (filtered.length === 0) {
+          html += '<p class="no-result">검색 결과가 없습니다.</p>';
+        } else {
+          filtered.forEach(fn => {
+            html += buildCard(cat.id, cat.color, fn);
+          });
+        }
+        html += '</section>';
+      });
+
+      if (!html && searchVal) {
+        html = '<section class="category-section visible"><p class="no-result">검색 결과가 없습니다.</p></section>';
+      }
+
+      mainEl.innerHTML = html;
+
+      if (searchVal) {
+        mainEl.querySelectorAll('.card').forEach(card => {
+          card.classList.remove('hidden');
+        });
+      }
+    }
+
+    // ---------- 실전 문제 렌더링 ----------
+    function renderProblems() {
+      const listEl = document.getElementById('problems-list');
+      const emptyEl = document.getElementById('problems-empty');
+      const searchInput = document.getElementById('problem-search');
+      if (!listEl || !emptyEl) return;
+
+      const keyword = (searchInput && searchInput.value || '').trim().toLowerCase();
+
+      let filtered;
+      if (!keyword) {
+        filtered = PROBLEMS.slice();
+      } else {
+        const keywordForId = keyword.replace(/^q\s*|^문제\s*/i, '').trim();
+        const num = parseInt(keywordForId, 10);
+        const isNum = keywordForId !== '' && !isNaN(num) && String(num) === keywordForId;
+
+        if (isNum) {
+          if (keywordForId.length === 1 && num >= 1 && num <= 9) {
+            const digit = num;
+            filtered = PROBLEMS.filter(p => p.id === digit || (p.id >= 10 && p.id <= 99 && Math.floor(p.id / 10) === digit));
+            filtered.sort((a, b) => {
+              if (a.id === digit) return -1;
+              if (b.id === digit) return 1;
+              return a.id - b.id;
+            });
+          } else {
+            filtered = PROBLEMS.filter(p => p.id === num);
+          }
+        } else {
+          const funcsJoin = (p) => (p.functions || []).join(' ').toLowerCase();
+          filtered = PROBLEMS.filter(p => funcsJoin(p).includes(keyword));
+        }
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+
+      listEl.innerHTML = filtered.map(p => {
+        const funcsHtml = (p.functions || [])
+          .map(f => `<span class="problem-func">${f}</span>`)
+          .join(' ');
+        const srcHtml = p.source
+          ? `<div class="problem-source"><a href="${p.source}" target="_blank" rel="noreferrer">원문 보기</a></div>`
+          : '';
+        const safeText = (p.text || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\\n/g, '\n');
+
+        return `
+          <article class="problem-card">
+            <header class="problem-card-header">
+              <span class="problem-id">Q${p.id}</span>
+              <h3 class="problem-title">${p.title || '제목 없음 문제'}</h3>
+            </header>
+            <div class="problem-body">${safeText}</div>
+            <div class="problem-meta">
+              ${funcsHtml ? `<div class="problem-funcs-label">사용 함수: ${funcsHtml}</div>` : ''}
+              ${srcHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('search').addEventListener('input', filterAndRender);
+    const problemSearchInput = document.getElementById('problem-search');
+    if (problemSearchInput) {
+      problemSearchInput.addEventListener('input', renderProblems);
+    }
+    renderCategories();
+    filterAndRender();
+    renderProblems();
+
+    // ---------- 탭 전환 ----------
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const dictPanel = document.getElementById('dict-panel');
+        const gamePanel = document.getElementById('game-panel');
+        const problemsPanel = document.getElementById('problems-panel');
+
+        if (dictPanel) { dictPanel.classList.remove('visible', 'hidden'); dictPanel.style.display = 'none'; }
+        if (gamePanel) { gamePanel.classList.remove('visible'); gamePanel.style.display = 'none'; }
+        if (problemsPanel) { problemsPanel.classList.remove('visible'); problemsPanel.style.display = 'none'; }
+
+        if (tab === 'dict') {
+          if (dictPanel) { dictPanel.classList.add('visible'); dictPanel.style.display = ''; }
+        } else if (tab === 'game') {
+          if (gamePanel) { gamePanel.classList.add('visible'); gamePanel.style.display = ''; }
+        } else if (tab === 'problems') {
+          if (problemsPanel) { problemsPanel.classList.add('visible'); problemsPanel.style.display = ''; }
+          renderProblems();
+        }
+      });
+    });
+
+    // ---------- 게임: 함수 퀴즈 ----------
+    function getAllFunctions() {
+      const list = [];
+      CATEGORIES.forEach(cat => {
+        (FUNCTIONS[cat.id] || []).forEach(fn => list.push({ ...fn, categoryId: cat.id }));
+      });
+      return list;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const allFunctions = getAllFunctions();
+    const QUIZ_TOTAL = 10;
+    let quizProblems = [];
+    let quizIndex = 0;
+    let quizCorrect = 0;
+
+    function startQuiz() {
+      quizProblems = shuffle(allFunctions).slice(0, QUIZ_TOTAL);
+      quizIndex = 0;
+      quizCorrect = 0;
+      document.getElementById('game-start').style.display = 'none';
+      document.getElementById('game-end').style.display = 'none';
+      document.getElementById('game-play').style.display = 'block';
+      showQuizProblem();
+    }
+
+    function updateExpBar() {
+      const pct = (quizIndex / QUIZ_TOTAL) * 100;
+      const el = document.getElementById('exp-bar');
+      if (el) el.style.width = pct + '%';
+    }
+
+    function showQuizProblem() {
+      const problem = quizProblems[quizIndex];
+      const names = allFunctions.map(f => f.name);
+      const wrongPool = names.filter(n => n !== problem.name);
+      const wrong = shuffle(wrongPool).slice(0, 3);
+      const options = shuffle([problem.name, ...wrong]);
+
+      document.getElementById('quiz-num').textContent = quizIndex + 1;
+      document.getElementById('quiz-correct').textContent = quizCorrect;
+      document.getElementById('quiz-desc').textContent = problem.desc;
+      updateExpBar();
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = options.map(name => 
+        `<button type="button" class="quiz-opt" data-name="${name.replace(/"/g, '&quot;')}">${name}</button>`
+      ).join('');
+
+      optsEl.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => answerQuiz(btn, problem.name));
+      });
+    }
+
+    function answerQuiz(clickedBtn, correctName) {
+      const opts = document.getElementById('quiz-options').querySelectorAll('.quiz-opt');
+      opts.forEach(btn => { btn.disabled = true; });
+      const chosen = clickedBtn.dataset.name;
+      if (chosen === correctName) {
+        clickedBtn.classList.add('correct');
+        quizCorrect++;
+      } else {
+        clickedBtn.classList.add('wrong');
+        opts.forEach(btn => {
+          if (btn.dataset.name === correctName) btn.classList.add('correct');
+        });
+      }
+      quizIndex++;
+      if (quizIndex >= QUIZ_TOTAL) {
+        setTimeout(showQuizEnd, 800);
+      } else {
+        setTimeout(showQuizProblem, 1000);
+      }
+    }
+
+    function showQuizEnd() {
+      document.getElementById('exp-bar').style.width = '100%';
+      document.getElementById('game-play').style.display = 'none';
+      document.getElementById('game-end').style.display = 'block';
+      document.getElementById('game-end-msg').textContent = 
+        `10마리 중 ${quizCorrect}마리 처치했습니다.`;
+      const exp = quizCorrect * 10;
+      document.getElementById('game-exp-msg').textContent = 
+        `획득 경험치: ${exp} EXP`;
+    }
+
+    function backToGameStart() {
+      document.getElementById('game-end').style.display = 'none';
+      document.getElementById('game-start').style.display = 'block';
+    }
+
+    document.getElementById('game-start-btn').addEventListener('click', startQuiz);
+    document.getElementById('game-retry-btn').addEventListener('click', backToGameStart);
+  </script>
+</body>
+</html>
